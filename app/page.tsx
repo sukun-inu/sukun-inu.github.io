@@ -79,6 +79,11 @@ export default function Home() {
             <span className="inline-block">成し遂げます。</span>
           </h1>
         </BlurFade>
+        <BlurFade delay={0.16}>
+          <Link href="/about/" className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground">
+            できること・道具・経歴のまとめ <ArrowRight className="size-4" />
+          </Link>
+        </BlurFade>
       </section>
 
       <section id="works" className="scroll-mt-10">
