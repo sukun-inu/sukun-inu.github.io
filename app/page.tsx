@@ -1,6 +1,16 @@
+/* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
-import { GitHubIcon } from '@/components/site';
+import { ArrowRight } from 'lucide-react';
+import { GitHubIcon, GITHUB } from '@/components/site';
 import { StatRow, type Work } from '@/components/work';
+import { BlurFade } from '@/components/ui/blur-fade';
+import { MagicCard } from '@/components/ui/magic-card';
+import { BorderBeam } from '@/components/ui/border-beam';
+import { DotPattern } from '@/components/ui/dot-pattern';
+import { AnimatedShinyText } from '@/components/ui/animated-shiny-text';
+import { Badge } from '@/components/ui/badge';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import { works } from '@/lib/works';
 
 const SERVICES = [
@@ -21,95 +31,109 @@ const SERVICES = [
   }
 ];
 
+// カーソルを追う光は、バーの器具の明かりと同じ琥珀色
+const GLOW = { gradientFrom: '#fbbf24', gradientTo: '#f97316', gradientColor: '#f59e0b', gradientOpacity: 0.12 };
+
 function Thumb({ w, tall = false }: { w: Work; tall?: boolean }) {
   return w.diagram ? (
-    <div className={`flex items-center justify-center border-b border-base-300 p-5 ${tall ? 'h-80' : 'h-56'}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
+    <div className={cn('flex items-center justify-center border-b p-5', tall ? 'h-80' : 'h-56')}>
       <img src={w.thumb ?? w.img} alt={w.alt} className="max-h-full w-auto" />
     </div>
   ) : (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={w.img} alt={w.alt} className={`w-full object-cover ${tall ? 'h-80 sm:h-96' : 'h-56'}`} />
+    <img src={w.img} alt={w.alt} className={cn('w-full border-b object-cover', tall ? 'h-72 sm:h-96' : 'h-56')} />
   );
 }
 
 export default function Home() {
   const [featured, ...rest] = works;
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6">
-      <section className="py-14 sm:py-20">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">D01Y</h1>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed">
-          VRChatのワールド、自宅のサーバー、現場の業務ツール。
-          <br className="hidden sm:inline" />
-          作って、動かして、直してきました。
-        </p>
-      </section>
-
-      <section id="works" className="scroll-mt-20">
-        <Link
-          href={`/n/${featured.slug}`}
-          className="card overflow-hidden border border-base-300 bg-base-100 transition-colors hover:border-primary/50"
-        >
-          <Thumb w={featured} tall />
-          <div className="card-body gap-3 p-6 sm:p-8">
-            <span className="badge badge-soft badge-primary badge-sm font-medium">{featured.tag}</span>
-            <h2 className="text-xl font-bold leading-snug sm:text-2xl">{featured.title}</h2>
-            {featured.pull && (
-              <p className="max-w-2xl leading-relaxed text-base-content/80">{featured.pull}</p>
-            )}
-            <div className="mt-1">
-              <StatRow stats={featured.stats} />
-            </div>
+    <div className="mx-auto max-w-3xl px-5">
+      <section className="relative pb-14 pt-20 sm:pt-28">
+        <DotPattern className="-z-10 text-neutral-400/50 [mask-image:radial-gradient(420px_circle_at_20%_40%,white,transparent)] dark:text-neutral-600/60" />
+        <BlurFade>
+          <div className="inline-flex rounded-full border bg-background/70 px-3 py-1 text-sm backdrop-blur">
+            <AnimatedShinyText className="mx-0">VRChat・自宅サーバー・業務ツール</AnimatedShinyText>
           </div>
-        </Link>
+        </BlurFade>
+        <BlurFade delay={0.08}>
+          <h1 className="mt-5 text-5xl font-semibold tracking-tighter sm:text-7xl">D01Y</h1>
+        </BlurFade>
+        <BlurFade delay={0.16}>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            作って、動かして、直してきました。
+            <br />
+            人が入っても重くならない・壊れない状態まで仕上げるのが得意です。
+          </p>
+        </BlurFade>
+      </section>
 
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
-          {rest.map((w) => (
-            <Link
-              key={w.slug}
-              href={`/n/${w.slug}`}
-              className="card overflow-hidden border border-base-300 bg-base-100 transition-colors hover:border-primary/50"
-            >
-              <Thumb w={w} />
-              <div className="card-body gap-2 p-5 sm:p-6">
-                <span className="badge badge-soft badge-primary badge-sm font-medium">{w.tag}</span>
-                <h2 className="text-lg font-bold leading-snug">{w.title}</h2>
-                <StatRow stats={w.stats.slice(0, 2)} small />
+      <section id="works" className="scroll-mt-10">
+        <BlurFade delay={0.24}>
+          <Link href={`/n/${featured.slug}`} className="block rounded-2xl">
+            <MagicCard {...GLOW} className="relative rounded-2xl">
+              <Thumb w={featured} tall />
+              <div className="p-6 sm:p-8">
+                <Badge variant="outline">{featured.tag}</Badge>
+                <h2 className="mt-3 text-xl font-semibold leading-snug tracking-tight sm:text-2xl">{featured.title}</h2>
+                {featured.pull && <p className="mt-3 leading-relaxed text-muted-foreground">{featured.pull}</p>}
+                <div className="mt-5">
+                  <StatRow stats={featured.stats} />
+                </div>
+                <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium">
+                  中を見る <ArrowRight className="size-4" />
+                </span>
               </div>
-            </Link>
+              <BorderBeam size={120} duration={9} colorFrom="#fbbf24" colorTo="#f97316" />
+            </MagicCard>
+          </Link>
+        </BlurFade>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {rest.map((w, i) => (
+            <BlurFade key={w.slug} inView delay={0.05 * i}>
+              <Link href={`/n/${w.slug}`} className="block h-full rounded-2xl">
+                <MagicCard {...GLOW} className="h-full rounded-2xl">
+                  <Thumb w={w} />
+                  <div className="p-5">
+                    <Badge variant="outline">{w.tag}</Badge>
+                    <h2 className="mt-2.5 font-semibold leading-snug">{w.title}</h2>
+                    <div className="mt-4">
+                      <StatRow stats={w.stats.slice(0, 2)} small />
+                    </div>
+                  </div>
+                </MagicCard>
+              </Link>
+            </BlurFade>
           ))}
         </div>
       </section>
 
-      <section id="services" className="mt-20 scroll-mt-20">
-        <h2 className="text-2xl font-bold tracking-tight">頼めること</h2>
-        <div className="mt-5 grid gap-4 md:grid-cols-3">
-          {SERVICES.map((s) => (
-            <Link
-              key={s.title}
-              href={s.proof}
-              className="card border border-base-300 bg-base-100 transition-colors hover:border-primary/50"
-            >
-              <div className="card-body gap-1.5 p-5">
-                <h3 className="font-bold">{s.title}</h3>
-                <p className="text-sm leading-relaxed text-base-content/70">{s.body}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-        <p className="mt-6 max-w-2xl text-sm leading-relaxed text-base-content/70">
-          プログラムはAI（Claude）に指示を出して書いています。何を作るか決めること、動かして測ること、テストで確かめること、合わなければ戻すと決めることは自分でやります。
-        </p>
-        <a
-          href="https://github.com/sukun-inu"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-primary mt-6"
-        >
-          <GitHubIcon />
-          GitHub
-        </a>
+      <section id="services" className="mt-24 scroll-mt-10">
+        <BlurFade inView>
+          <h2 className="text-2xl font-semibold tracking-tight">頼めること</h2>
+          <div className="mt-6 grid gap-3">
+            {SERVICES.map((s) => (
+              <Link key={s.title} href={s.proof} className="block rounded-xl">
+                <MagicCard {...GLOW} className="rounded-xl">
+                  <div className="flex items-center justify-between gap-4 p-5">
+                    <div>
+                      <h3 className="font-semibold">{s.title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+                    </div>
+                    <ArrowRight className="size-4 shrink-0 text-muted-foreground" />
+                  </div>
+                </MagicCard>
+              </Link>
+            ))}
+          </div>
+          <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+            プログラムはAI（Claude）に指示を出して書いています。何を作るか決めること、動かして測ること、テストで確かめること、合わなければ戻すと決めることは自分でやります。
+          </p>
+          <a href={GITHUB} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: 'lg' }), 'mt-6 px-4')}>
+            <GitHubIcon />
+            GitHub
+          </a>
+        </BlurFade>
       </section>
     </div>
   );

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { Compare } from '@/components/compare';
-import { StatRow } from '@/components/work';
+import { Shell, Header, StatRow, Section, Wide, Photo, Panel, TextCard, Details } from '@/components/work';
+import { BlurFade } from '@/components/ui/blur-fade';
 import { bar } from '@/lib/works';
 import Detail from './detail.mdx';
 
@@ -13,70 +13,22 @@ export const metadata: Metadata = {
 
 /* eslint-disable @next/next/no-img-element */
 
-function Section({ title, lead, children }: { title: string; lead?: string; children: React.ReactNode }) {
-  return (
-    <section className="mt-16">
-      <h2 className="text-xl font-bold tracking-tight sm:text-2xl">{title}</h2>
-      {lead && <p className="mt-2 max-w-2xl leading-relaxed text-base-content/75">{lead}</p>}
-      <div className="mt-5">{children}</div>
-    </section>
-  );
-}
-
-/** 横に長い図。スマホでは横にスクロールして見る */
-function Wide({ src, alt }: { src: string; alt: string }) {
-  return (
-    <div className="overflow-x-auto rounded-box border border-base-300 bg-base-100 p-4 sm:p-6">
-      <img src={src} alt={alt} className="mx-auto w-full min-w-[680px] max-w-[760px]" />
-    </div>
-  );
-}
-
-function Photo({ src, alt, caption, natural, className = '' }: { src: string; alt: string; caption: string; natural?: boolean; className?: string }) {
-  return (
-    <figure className={`card overflow-hidden border border-base-300 bg-base-100 ${className}`}>
-      <img src={src} alt={alt} loading="lazy" className={natural ? 'w-full' : 'aspect-video w-full object-cover'} />
-      <figcaption className="p-4 text-sm leading-relaxed text-base-content/75">{caption}</figcaption>
-    </figure>
-  );
-}
-
-function Panel({ src, alt, title, body }: { src: string; alt: string; title: string; body: string }) {
-  return (
-    <div className="card overflow-hidden border border-base-300 bg-base-100">
-      <div className="flex h-72 items-center justify-center border-b border-base-300 p-5">
-        <img src={src} alt={alt} className="max-h-full w-auto" />
-      </div>
-      <div className="card-body gap-1.5 p-5">
-        <h3 className="font-bold">{title}</h3>
-        <p className="text-sm leading-relaxed text-base-content/75">{body}</p>
-      </div>
-    </div>
-  );
-}
-
 export default function Page() {
   return (
-    <div className="mx-auto max-w-4xl px-4 pt-8 sm:px-6">
-      <Link href="/" className="btn btn-ghost btn-sm -ml-3 mb-4 text-base-content/70">
-        ← トップへ
-      </Link>
+    <Shell>
+      <Header tag={bar.tag} title={bar.title} lead={bar.why} />
 
-      <header>
-        <span className="badge badge-soft badge-primary badge-sm font-medium">{bar.tag}</span>
-        <h1 className="mt-2 text-2xl font-bold leading-snug tracking-tight sm:text-3xl">{bar.title}</h1>
-        <p className="mt-3 max-w-2xl leading-relaxed text-base-content/80">{bar.why}</p>
-      </header>
+      <BlurFade delay={0.1}>
+        <img src="/bar/atrium.jpg" alt={bar.alt} className="mt-8 w-full rounded-xl border" />
+        <div className="mt-3">
+          <StatRow stats={bar.stats} />
+        </div>
+      </BlurFade>
 
-      <img src="/bar/atrium.jpg" alt={bar.alt} className="mt-6 w-full rounded-box border border-base-300" />
-      <div className="mt-3">
-        <StatRow stats={bar.stats} onPage />
-      </div>
-
-      <blockquote className="mt-10 border-l-4 border-primary pl-5 text-lg font-bold leading-relaxed sm:text-xl">
+      <blockquote className="mt-12 border-l-2 border-amber-500 pl-5 text-lg font-semibold leading-relaxed sm:text-xl">
         {bar.pull}
       </blockquote>
-      <div className="mt-6 max-w-2xl space-y-4 leading-loose">
+      <div className="mt-6 space-y-4 leading-loose">
         {bar.story?.map((p) => <p key={p}>{p}</p>)}
       </div>
 
@@ -101,7 +53,7 @@ export default function Page() {
             <Compare before="/bar/bake/unity_light.jpg" after="/bar/bake/sora_light.jpg" beforeLabel="Unity標準" afterLabel="独自" alt="色を外して光だけを見たカウンター" />
             <Compare before="/bar/bake/unity_lounge.jpg" after="/bar/bake/sora_lounge.jpg" beforeLabel="Unity標準" afterLabel="独自" alt="2階の休める場所" />
           </div>
-          <p className="text-sm text-base-content/65">左下は、色を外して光だけを見た状態。椅子の足元の影と、天井の明るさの違いが分かります。</p>
+          <p className="text-sm text-muted-foreground">左下は、色を外して光だけを見た状態。椅子の足元の影と、天井の明るさの違いが分かります。</p>
           <Wide src="/diagrams/bar-bake.svg" alt="自作の光の焼き込みの流れ" />
         </div>
       </Section>
@@ -149,28 +101,18 @@ export default function Page() {
           <Panel src="/diagrams/sync.svg" alt="前は1秒に50回以上送っていた。後は変わったときだけ送る" title="人が増えても遅れない" body="変わらない値を送り続けていた仕掛けを、変わったときだけ送る形に作り直した。" />
           <Panel src="/diagrams/world-numbers.svg" alt="作業の前と後の数字" title="見た目はそのまま、軽く" body="同じ測り方で前と後を比べた。描画・通信・当たり判定を減らした。" />
           <Panel src="/diagrams/quest.svg" alt="PC版から道具でQuest版を自動で作る" title="Quest版は自動で作る" body="PC版だけを直せばいいように、Quest版は道具で作り直す。" />
-          <div className="card border border-base-300 bg-base-100">
-            <div className="card-body gap-3 p-5">
-              <h3 className="font-bold">作って、やめた物も残す</h3>
-              <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-base-content/75">
-                <li>光る数字の時計：置いて約2週間で撤去</li>
-                <li>重さで沈む・浮く液体：作ったその日に戻した</li>
-                <li>店全体に足した76個の光：器具の無い所が光るので全部外した</li>
-              </ul>
-              <p className="text-sm leading-relaxed text-base-content/75">
-                合わなければ戻す。その理由も記録に残しています。
-              </p>
-            </div>
-          </div>
+          <TextCard title="作って、やめた物も残す">
+            <ul className="list-disc space-y-1.5 pl-5">
+              <li>光る数字の時計：置いて約2週間で撤去</li>
+              <li>重さで沈む・浮く液体：作ったその日に戻した</li>
+              <li>店全体に足した76個の光：器具の無い所が光るので全部外した</li>
+            </ul>
+            <p className="mt-3">合わなければ戻す。その理由も記録に残しています。</p>
+          </TextCard>
         </div>
       </Section>
 
-      <details className="collapse collapse-arrow mt-16 border border-base-300 bg-base-100">
-        <summary className="collapse-title font-bold">くわしい記録（技術の話）</summary>
-        <div className="collapse-content article">
-          <Detail />
-        </div>
-      </details>
-    </div>
+      <Details Detail={Detail} />
+    </Shell>
   );
 }

@@ -1,4 +1,11 @@
+/* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
+import { ArrowLeft, ChevronDown, ExternalLink } from 'lucide-react';
+import { BlurFade } from '@/components/ui/blur-fade';
+import { ScrollProgress } from '@/components/ui/scroll-progress';
+import { Badge } from '@/components/ui/badge';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 export type Stat = { value: string; label: string };
 export type Block = {
@@ -30,106 +37,201 @@ export type Work = {
   links?: { label: string; href: string }[];
 };
 
-function Figure({ src, alt, diagram, fixed }: { src: string; alt: string; diagram?: boolean; fixed?: boolean }) {
-  // fixed: カードの並びで高さをそろえる
-  return diagram ? (
-    <div className={`flex items-center justify-center p-5 sm:p-6 ${fixed ? 'h-80' : ''}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} className={fixed ? 'max-h-full w-auto' : 'max-h-[440px] w-auto'} />
-    </div>
-  ) : (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt={alt} className={fixed ? 'h-80 w-full object-cover' : 'w-full'} />
+/* ---------- 部品 ---------- */
+
+export function Shell({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <ScrollProgress className="top-0 h-0.5 bg-linear-to-r from-amber-400 via-amber-500 to-orange-500" />
+      <div className="mx-auto max-w-3xl px-5 pt-10">
+        <Link href="/" className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), '-ml-2.5 mb-6 text-muted-foreground')}>
+          <ArrowLeft />
+          トップへ
+        </Link>
+        {children}
+      </div>
+    </>
   );
 }
 
-export function StatRow({ stats, small = false, onPage = false }: { stats: Stat[]; small?: boolean; onPage?: boolean }) {
+export function Header({ tag, title, lead }: { tag: string; title: string; lead: string }) {
   return (
-    <dl className={`grid grid-cols-2 gap-2 ${small ? '' : 'sm:grid-cols-4'}`}>
+    <BlurFade>
+      <header>
+        <Badge variant="outline">{tag}</Badge>
+        <h1 className="mt-3 text-2xl font-semibold leading-snug tracking-tight sm:text-4xl">{title}</h1>
+        <p className="mt-4 leading-relaxed text-muted-foreground">{lead}</p>
+      </header>
+    </BlurFade>
+  );
+}
+
+export function StatRow({ stats, small = false }: { stats: Stat[]; small?: boolean }) {
+  return (
+    <dl className={cn('grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border', !small && 'sm:grid-cols-4')}>
       {stats.map((s) => (
-        <div key={s.label} className={`rounded-box px-4 py-3 ${onPage ? 'border border-base-300 bg-base-100' : 'bg-base-200'}`}>
-          <dt className="text-xs text-base-content/60">{s.label}</dt>
-          <dd className={`font-bold tracking-tight ${small ? 'text-base' : 'text-xl'}`}>{s.value}</dd>
+        <div key={s.label} className="bg-background px-4 py-3">
+          <dt className="text-xs text-muted-foreground">{s.label}</dt>
+          <dd className={cn('mt-0.5 font-semibold tracking-tight tabular-nums', small ? 'text-base' : 'text-xl')}>{s.value}</dd>
         </div>
       ))}
     </dl>
   );
 }
 
+export function Section({ title, lead, children }: { title: string; lead?: string; children: React.ReactNode }) {
+  return (
+    <BlurFade inView>
+      <section className="mt-20">
+        <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h2>
+        {lead && <p className="mt-2 leading-relaxed text-muted-foreground">{lead}</p>}
+        <div className="mt-6">{children}</div>
+      </section>
+    </BlurFade>
+  );
+}
+
+/** 横に長い図。スマホでは横にずらして見る */
+export function Wide({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div className="overflow-x-auto rounded-xl border p-4 sm:p-6">
+      <img src={src} alt={alt} className="mx-auto w-full min-w-[680px] max-w-[760px]" />
+    </div>
+  );
+}
+
+export function Photo({
+  src,
+  alt,
+  caption,
+  natural,
+  className
+}: {
+  src: string;
+  alt: string;
+  caption: string;
+  natural?: boolean;
+  className?: string;
+}) {
+  return (
+    <figure className={cn('overflow-hidden rounded-xl border', className)}>
+      <img src={src} alt={alt} loading="lazy" className={natural ? 'w-full' : 'aspect-video w-full object-cover'} />
+      <figcaption className="border-t px-4 py-3 text-sm leading-relaxed text-muted-foreground">{caption}</figcaption>
+    </figure>
+  );
+}
+
+export function Panel({ src, alt, title, body }: { src: string; alt: string; title: string; body: string }) {
+  return (
+    <div className="overflow-hidden rounded-xl border">
+      <div className="flex h-72 items-center justify-center border-b p-5">
+        <img src={src} alt={alt} className="max-h-full w-auto" />
+      </div>
+      <div className="p-5">
+        <h3 className="font-semibold">{title}</h3>
+        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{body}</p>
+      </div>
+    </div>
+  );
+}
+
+export function TextCard({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="rounded-xl border p-5">
+      <h3 className="font-semibold">{title}</h3>
+      <div className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{children}</div>
+    </div>
+  );
+}
+
+export function Details({ Detail }: { Detail: React.ComponentType }) {
+  return (
+    <details className="group mt-20 rounded-xl border">
+      <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 font-semibold [&::-webkit-details-marker]:hidden">
+        くわしい記録（技術の話）
+        <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="article border-t px-5 pb-8">
+        <Detail />
+      </div>
+    </details>
+  );
+}
+
+/* ---------- 実績ページの型 ---------- */
+
 export function WorkPage({ work, Detail }: { work: Work; Detail?: React.ComponentType }) {
   return (
-    <div className="mx-auto max-w-4xl px-4 pt-8 sm:px-6">
-      <Link href="/" className="btn btn-ghost btn-sm -ml-3 mb-4 text-base-content/70">
-        ← トップへ
-      </Link>
+    <Shell>
+      <Header tag={work.tag} title={work.title} lead={work.why} />
 
-      <header>
-        <span className="badge badge-soft badge-primary badge-sm font-medium">{work.tag}</span>
-        <h1 className="mt-2 text-2xl font-bold leading-snug tracking-tight sm:text-3xl">{work.title}</h1>
-        <p className="mt-3 max-w-2xl leading-relaxed text-base-content/80">{work.why}</p>
-      </header>
-
-      <div className="card mt-6 overflow-x-auto border border-base-300 bg-base-100">
-        {work.diagram ? (
-          <div className="p-4 sm:p-6">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={work.img} alt={work.alt} className="mx-auto w-full min-w-[680px] max-w-[760px]" />
-          </div>
-        ) : (
-          <Figure src={work.img} alt={work.alt} />
-        )}
-      </div>
-
-      <div className="mt-3">
-        <StatRow stats={work.stats} onPage />
-      </div>
+      <BlurFade delay={0.1}>
+        <div className="mt-8 overflow-x-auto rounded-xl border">
+          {work.diagram ? (
+            <div className="p-4 sm:p-6">
+              <img src={work.img} alt={work.alt} className="mx-auto w-full min-w-[680px] max-w-[760px]" />
+            </div>
+          ) : (
+            <img src={work.img} alt={work.alt} className="w-full" />
+          )}
+        </div>
+        <div className="mt-3">
+          <StatRow stats={work.stats} />
+        </div>
+      </BlurFade>
 
       {work.story && (
-        <div className="card mt-6 border border-base-300 bg-base-100">
-          <div className="card-body gap-4 p-6 leading-loose sm:p-8">
-            {work.story.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
+        <div className="mt-10 space-y-4 leading-loose">
+          {work.story.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
         </div>
       )}
 
       {work.blocks.length > 0 && (
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
-        {work.blocks.map((b) => (
-          <section key={b.title} className="card overflow-hidden border border-base-300 bg-base-100">
-            {b.img && (
-              <div className="border-b border-base-300">
-                <Figure src={b.img} alt={b.alt ?? ''} diagram={b.diagram} fixed />
-              </div>
+        <Section title="やったこと">
+          <div className="grid gap-4 sm:grid-cols-2">
+            {work.blocks.map((b) =>
+              b.img ? (
+                b.diagram ? (
+                  <Panel key={b.title} src={b.img} alt={b.alt ?? ''} title={b.title} body={b.body} />
+                ) : (
+                  <div key={b.title} className="overflow-hidden rounded-xl border">
+                    <img src={b.img} alt={b.alt ?? ''} loading="lazy" className="h-72 w-full object-cover" />
+                    <div className="border-t p-5">
+                      <h3 className="font-semibold">{b.title}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{b.body}</p>
+                    </div>
+                  </div>
+                )
+              ) : (
+                <TextCard key={b.title} title={b.title}>
+                  {b.body}
+                </TextCard>
+              )
             )}
-            <div className="card-body gap-1.5 p-5">
-              <h2 className="font-bold">{b.title}</h2>
-              <p className="text-sm leading-relaxed text-base-content/75">{b.body}</p>
-            </div>
-          </section>
-        ))}
-      </div>
+          </div>
+        </Section>
       )}
 
       {work.links && (
-        <div className="mt-6 flex flex-wrap gap-2">
+        <div className="mt-8 flex flex-wrap gap-2">
           {work.links.map((l) => (
-            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
+            <a
+              key={l.href}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({ variant: 'outline' })}
+            >
               {l.label}
+              <ExternalLink />
             </a>
           ))}
         </div>
       )}
 
-      {Detail && (
-        <details className="collapse collapse-arrow mt-10 border border-base-300 bg-base-100">
-          <summary className="collapse-title font-bold">くわしい記録（技術の話）</summary>
-          <div className="collapse-content article">
-            <Detail />
-          </div>
-        </details>
-      )}
-    </div>
+      {Detail && <Details Detail={Detail} />}
+    </Shell>
   );
 }

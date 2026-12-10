@@ -1,157 +1,170 @@
 @import 'tailwindcss';
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-/* SYCS Voldemort（vol.kawasaki-n3t.f5.si）と同じ見た目にそろえる。
-   値は向こうの app.css の sycs-light / sycs-dark テーマから写した。 */
-@plugin 'daisyui' {
-  themes: false;
-}
-
-@plugin 'daisyui/theme' {
-  name: 'sycs-light';
-  default: true;
-  color-scheme: light;
-  --color-base-100: #fff;
-  --color-base-200: #f0f4f9;
-  --color-base-300: #dde3ea;
-  --color-base-content: #1f1f1f;
-  --color-primary: #0b57d0;
-  --color-primary-content: #fff;
-  --color-secondary: #c2e7ff;
-  --color-secondary-content: #001d35;
-  --color-accent: #146c2e;
-  --color-accent-content: #fff;
-  --color-neutral: #303030;
-  --color-neutral-content: #f2f2f2;
-  --color-info: #00639b;
-  --color-info-content: #fff;
-  --color-success: #146c2e;
-  --color-success-content: #fff;
-  --color-warning: #8f4e00;
-  --color-warning-content: #fff;
-  --color-error: #b3261e;
-  --color-error-content: #fff;
-  --radius-selector: 1rem;
-  --radius-field: 2rem;
-  --radius-box: 1rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
-  --depth: 0;
-  --noise: 0;
-}
-
-@plugin 'daisyui/theme' {
-  name: 'sycs-dark';
-  prefersdark: true;
-  color-scheme: dark;
-  --color-base-100: #1e1f20;
-  --color-base-200: #131314;
-  --color-base-300: #333537;
-  --color-base-content: #e3e3e3;
-  --color-primary: #a8c7fa;
-  --color-primary-content: #062e6f;
-  --color-secondary: #004a77;
-  --color-secondary-content: #c2e7ff;
-  --color-accent: #6dd58c;
-  --color-accent-content: #0a3818;
-  --color-neutral: #e3e3e3;
-  --color-neutral-content: #303030;
-  --color-info: #7fcfff;
-  --color-info-content: #035;
-  --color-success: #6dd58c;
-  --color-success-content: #0a3818;
-  --color-warning: #ffb870;
-  --color-warning-content: #4c2700;
-  --color-error: #f2b8b5;
-  --color-error-content: #601410;
-  --radius-selector: 1rem;
-  --radius-field: 2rem;
-  --radius-box: 1rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
-  --depth: 0;
-  --noise: 0;
-}
+/* 暗い画面は OS の設定に合わせる */
+@custom-variant dark (@media (prefers-color-scheme: dark));
 
 @theme {
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans JP',
-    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', Meiryo,
-    sans-serif;
-}
-
-/* 暗い画面では、ページの地を一段暗く・カードを一段明るくする（向こうと同じ並び） */
-@media (prefers-color-scheme: dark) {
-  body {
-    background-color: var(--color-base-200);
-  }
+  --font-sans: var(--font-geist), system-ui, -apple-system, 'Segoe UI', 'Noto Sans JP',
+    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', Meiryo, sans-serif;
+  --color-amber-glow: oklch(0.79 0.16 70);
 }
 
 html {
   min-width: 360px;
   scrollbar-gutter: stable;
 }
-
-h1,
-h2,
-h3 {
-  text-wrap: balance;
-}
-
-p,
-li {
-  line-break: strict;
-}
+h1, h2, h3 { text-wrap: balance; }
+p, li { line-break: strict; }
 
 /* MDX の記事本文 */
-.article h1 {
-  font-size: 1.875rem;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+.article h2 { font-size: 1.15rem; font-weight: 700; margin-top: 2.25rem; margin-bottom: .5rem; }
+.article p, .article li { line-height: 1.85; color: var(--muted-foreground); }
+.article p { margin-top: 1rem; }
+.article ul, .article ol { margin-top: 1rem; padding-left: 1.25rem; }
+.article ul { list-style: disc; }
+.article ol { list-style: decimal; }
+.article li + li { margin-top: .35rem; }
+.article strong { color: var(--foreground); }
+.article a { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+.article img { margin-top: 1.5rem; border-radius: var(--radius); border: 1px solid var(--border); }
+.article hr { margin: 2.5rem 0; border-color: var(--border); }
+.article table { margin-top: 1rem; font-size: .875rem; border-collapse: collapse; display: block; overflow-x: auto; }
+.article th, .article td { border: 1px solid var(--border); padding: .4rem .6rem; text-align: left; }
+.article code { font-size: .85em; }
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --animate-shiny-text: shiny-text 8s infinite;
+  @keyframes shiny-text {
+  0%, 90%, 100% {
+    background-position: calc(-100% - var(--shiny-width)) 0;
+    }
+  30%, 60% {
+    background-position: calc(100% + var(--shiny-width)) 0;
+    }
+  }
 }
-.article h2 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin-top: 2.5rem;
-  margin-bottom: 0.75rem;
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
 }
-.article p,
-.article li {
-  line-height: 1.85;
+
+@media (prefers-color-scheme: dark) {
+:root {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
 }
-.article p {
-  margin-top: 1rem;
 }
-.article ul,
-.article ol {
-  margin-top: 1rem;
-  padding-left: 1.25rem;
-}
-.article ul {
-  list-style: disc;
-}
-.article ol {
-  list-style: decimal;
-}
-.article li + li {
-  margin-top: 0.35rem;
-}
-.article li::marker {
-  color: color-mix(in oklab, var(--color-base-content) 45%, transparent);
-}
-.article a {
-  color: var(--color-primary);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-}
-.article img {
-  margin-top: 1.5rem;
-  border-radius: var(--radius-box);
-  border: var(--border) solid var(--color-base-300);
-}
-.article hr {
-  margin: 2.5rem 0;
-  border-color: var(--color-base-300);
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }

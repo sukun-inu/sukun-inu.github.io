@@ -1,6 +1,10 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { Navbar, Footer } from '@/components/site';
+import { Geist } from "next/font/google";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://sukun-inu.github.io'),
@@ -21,8 +25,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ja">
-      <body className="min-h-screen bg-base-200 font-sans text-base-content antialiased">
+    <html lang="ja" className={cn("font-sans", geist.variable)}>
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <Navbar />
         <main>{children}</main>
         <Footer />

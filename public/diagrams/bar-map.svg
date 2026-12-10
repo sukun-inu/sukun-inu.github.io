@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 266" width="760" height="266" role="img" aria-label="店の仕組みの地図。飲み物と料理、接客、居心地、音と映像、見えない所、作る道具">
 <title>店の仕組みの地図。飲み物と料理、接客、居心地、音と映像、見えない所、作る道具</title>
 <style>
-  svg { --fg:#1f1f1f; --mut:#5f6368; --line:#9aa0a6; --box:#f0f4f9; --acc:#0b57d0; --accbg:#c2e7ff; --bad:#b3261e; --badbg:#f9dedc; }
+  svg { --fg:#171717; --mut:#666666; --line:#a3a3a3; --box:#f5f5f5; --acc:#b45309; --accbg:#fef3c7; --bad:#b91c1c; --badbg:#fee2e2; }
   @media (prefers-color-scheme: dark) {
-    svg { --fg:#e3e3e3; --mut:#a8abb0; --line:#80868b; --box:#333537; --acc:#a8c7fa; --accbg:#004a77; --bad:#f2b8b5; --badbg:#601410; }
+    svg { --fg:#fafafa; --mut:#a3a3a3; --line:#737373; --box:#262626; --acc:#fbbf24; --accbg:#422006; --bad:#fca5a5; --badbg:#450a0a; }
   }
-  text { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", sans-serif; fill: var(--fg); }
+  text { font-family: Geist, system-ui, -apple-system, "Segoe UI", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", sans-serif; fill: var(--fg); }
   .t { font-size: 15px; font-weight: 600; }
   .s { font-size: 12.5px; fill: var(--mut); }
   .h { font-size: 13px; font-weight: 600; fill: var(--mut); }
