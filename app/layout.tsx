@@ -1,17 +1,6 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
-
-const inter = Inter({
-  subsets: ['latin'],
-  fallback: [
-    'Hiragino Sans',
-    'Hiragino Kaku Gothic ProN',
-    'Yu Gothic UI',
-    'Meiryo',
-    'sans-serif'
-  ]
-});
+import { Navbar, Footer } from '@/components/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://sukun-inu.github.io'),
@@ -23,7 +12,7 @@ export const metadata: Metadata = {
     template: '%s | D01Y'
   },
   description:
-    'D01Y の仕事の記録。VRChatワールドの改造と軽量化、自宅サーバーの運用、ネットワークの整備、業務ツール。'
+    'VRChatのワールドを、人が入っても重くならない・壊れない状態に仕上げます。軽量化、Quest対応、仕掛けの不具合の調査、配信サーバー。'
 };
 
 export default function RootLayout({
@@ -32,37 +21,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ja" className={`${inter.className}`}>
-      <body className="antialiased">
-        <div className="min-h-screen flex flex-col justify-between pt-0 md:pt-8 p-8 dark:bg-zinc-950 bg-white text-gray-900 dark:text-zinc-200">
-          <main className="max-w-[60ch] mx-auto w-full space-y-6">
-            {children}
-          </main>
-          <Footer />
-        </div>
+    <html lang="ja">
+      <body className="min-h-screen bg-base-200 font-sans text-base-content antialiased">
+        <Navbar />
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
-  );
-}
-
-function Footer() {
-  const links = [{ name: 'github', url: 'https://github.com/sukun-inu' }];
-
-  return (
-    <footer className="mt-12 text-center">
-      <div className="flex justify-center space-x-4 tracking-tight">
-        {links.map((link) => (
-          <a
-            key={link.name}
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-400 dark:text-gray-500 hover:text-blue-500 transition-colors duration-200"
-          >
-            {link.name}
-          </a>
-        ))}
-      </div>
-    </footer>
   );
 }

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 426" width="420" height="426" role="img" aria-label="プレイヤーからTCPShield、家のルーター、入口のVelocity、ゲームのPaperへ。各段で攻撃や不正を弾く">
+<title>プレイヤーからTCPShield、家のルーター、入口のVelocity、ゲームのPaperへ。各段で攻撃や不正を弾く</title>
+<style>
+  svg { --fg:#1f1f1f; --mut:#5f6368; --line:#9aa0a6; --box:#f0f4f9; --acc:#0b57d0; --accbg:#c2e7ff; --bad:#b3261e; --badbg:#f9dedc; }
+  @media (prefers-color-scheme: dark) {
+    svg { --fg:#e3e3e3; --mut:#a8abb0; --line:#80868b; --box:#333537; --acc:#a8c7fa; --accbg:#004a77; --bad:#f2b8b5; --badbg:#601410; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", sans-serif; fill: var(--fg); }
+  .t { font-size: 15px; font-weight: 600; }
+  .s { font-size: 12.5px; fill: var(--mut); }
+  .h { font-size: 13px; font-weight: 600; fill: var(--mut); }
+  .n { font-size: 15px; font-weight: 600; }
+  .na { font-size: 15px; font-weight: 700; fill: var(--acc); }
+  .bx { fill: var(--box); }
+  .ba { fill: var(--accbg); stroke: var(--acc); stroke-width: 1.5; }
+  .bb { fill: var(--badbg); stroke: var(--bad); stroke-width: 1.5; }
+  .ln { stroke: var(--line); stroke-width: 1.5; fill: none; }
+  .la { stroke: var(--acc); stroke-width: 2; fill: none; }
+  .lb { stroke: var(--bad); stroke-width: 2; fill: none; }
+  .ah { fill: var(--line); } .aha { fill: var(--acc); } .ahb { fill: var(--bad); }
+  .bar0 { fill: var(--line); opacity: .45; } .bar1 { fill: var(--acc); }
+</style>
+<rect class="bx" x="50" y="10" width="320" height="56" rx="8"/>
+<text class="t" x="210.0" y="34.5" text-anchor="middle">プレイヤー</text>
+<text class="s" x="210.0" y="53.5" text-anchor="middle">Java版・Fabric</text>
+<line class="ln" x1="210" y1="66" x2="210.0" y2="81.0"/><polygon class="ah" points="210,90 205.5,81.0 214.5,81.0"/>
+<rect class="ba" x="50" y="90" width="320" height="56" rx="8"/>
+<text class="t" x="210.0" y="114.5" text-anchor="middle">TCPShield</text>
+<text class="s" x="210.0" y="133.5" text-anchor="middle">攻撃を受け止め、家のIPを隠す</text>
+<line class="ln" x1="210" y1="146" x2="210.0" y2="161.0"/><polygon class="ah" points="210,170 205.5,161.0 214.5,161.0"/>
+<rect class="bx" x="50" y="170" width="320" height="56" rx="8"/>
+<text class="t" x="210.0" y="194.5" text-anchor="middle">家のルーター</text>
+<text class="s" x="210.0" y="213.5" text-anchor="middle">TCPShieldからだけ通す</text>
+<line class="ln" x1="210" y1="226" x2="210.0" y2="241.0"/><polygon class="ah" points="210,250 205.5,241.0 214.5,241.0"/>
+<rect class="ba" x="50" y="250" width="320" height="56" rx="8"/>
+<text class="t" x="210.0" y="274.5" text-anchor="middle">入口（Velocity）</text>
+<text class="s" x="210.0" y="293.5" text-anchor="middle">VPN・海外・改造クライアントを弾く</text>
+<line class="ln" x1="210" y1="306" x2="210.0" y2="321.0"/><polygon class="ah" points="210,330 205.5,321.0 214.5,321.0"/>
+<rect class="bx" x="50" y="330" width="320" height="56" rx="8"/>
+<text class="t" x="210.0" y="354.5" text-anchor="middle">ゲーム（Paper）</text>
+<text class="s" x="210.0" y="373.5" text-anchor="middle">チートの検出・荒らしの巻き戻し</text>
+<text class="s" x="210" y="414" text-anchor="middle">声は別の通り道（playit.gg）で。こちらも家のIPは出ない</text>
+</svg>

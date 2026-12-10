@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 324" width="420" height="324" role="img" aria-label="作業の前と後の数字。位置を同期する物は839個から489個、描画は736回から533回、毎フレームの処理は79回から21回、当たり判定の三角形は約85万から約19万">
+<title>作業の前と後の数字。位置を同期する物は839個から489個、描画は736回から533回、毎フレームの処理は79回から21回、当たり判定の三角形は約85万から約19万</title>
+<style>
+  svg { --fg:#1f1f1f; --mut:#5f6368; --line:#9aa0a6; --box:#f0f4f9; --acc:#0b57d0; --accbg:#c2e7ff; --bad:#b3261e; --badbg:#f9dedc; }
+  @media (prefers-color-scheme: dark) {
+    svg { --fg:#e3e3e3; --mut:#a8abb0; --line:#80868b; --box:#333537; --acc:#a8c7fa; --accbg:#004a77; --bad:#f2b8b5; --badbg:#601410; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", sans-serif; fill: var(--fg); }
+  .t { font-size: 15px; font-weight: 600; }
+  .s { font-size: 12.5px; fill: var(--mut); }
+  .h { font-size: 13px; font-weight: 600; fill: var(--mut); }
+  .n { font-size: 15px; font-weight: 600; }
+  .na { font-size: 15px; font-weight: 700; fill: var(--acc); }
+  .bx { fill: var(--box); }
+  .ba { fill: var(--accbg); stroke: var(--acc); stroke-width: 1.5; }
+  .bb { fill: var(--badbg); stroke: var(--bad); stroke-width: 1.5; }
+  .ln { stroke: var(--line); stroke-width: 1.5; fill: none; }
+  .la { stroke: var(--acc); stroke-width: 2; fill: none; }
+  .lb { stroke: var(--bad); stroke-width: 2; fill: none; }
+  .ah { fill: var(--line); } .aha { fill: var(--acc); } .ahb { fill: var(--bad); }
+  .bar0 { fill: var(--line); opacity: .45; } .bar1 { fill: var(--acc); }
+</style>
+<rect class="bar0" x="10" y="8" width="14" height="10" rx="2"/>
+<text class="s" x="30" y="18" text-anchor="start">前</text>
+<rect class="bar1" x="66" y="8" width="14" height="10" rx="2"/>
+<text class="s" x="86" y="18" text-anchor="start">後</text>
+<text class="t" x="10" y="50" text-anchor="start">位置を同期する物</text>
+<rect class="bar0" x="10" y="60" width="310" height="13" rx="3"/>
+<text class="s" x="330" y="71.5" text-anchor="start">839個</text>
+<rect class="bar1" x="10" y="77" width="180.7" height="13" rx="3"/>
+<text class="na" x="200.6793802145411" y="89" text-anchor="start">489個</text>
+<text class="t" x="10" y="124" text-anchor="start">店全体を見たときの描画</text>
+<rect class="bar0" x="10" y="134" width="310" height="13" rx="3"/>
+<text class="s" x="330" y="145.5" text-anchor="start">736回</text>
+<rect class="bar1" x="10" y="151" width="224.5" height="13" rx="3"/>
+<text class="na" x="244.49728260869566" y="163" text-anchor="start">533回</text>
+<text class="t" x="10" y="198" text-anchor="start">毎フレーム呼ばれる処理</text>
+<rect class="bar0" x="10" y="208" width="310" height="13" rx="3"/>
+<text class="s" x="330" y="219.5" text-anchor="start">79回</text>
+<rect class="bar1" x="10" y="225" width="82.4" height="13" rx="3"/>
+<text class="na" x="102.40506329113924" y="237" text-anchor="start">21回</text>
+<text class="t" x="10" y="272" text-anchor="start">当たり判定の三角形</text>
+<rect class="bar0" x="10" y="282" width="310" height="13" rx="3"/>
+<text class="s" x="330" y="293.5" text-anchor="start">約85万</text>
+<rect class="bar1" x="10" y="299" width="69.3" height="13" rx="3"/>
+<text class="na" x="89.29411764705883" y="311" text-anchor="start">約19万</text>
+</svg>

@@ -1,18 +1,90 @@
 @import 'tailwindcss';
 
-@theme {
-  --font-family-sans: 'Inter', sans-serif;
+/* SYCS Voldemort（vol.kawasaki-n3t.f5.si）と同じ見た目にそろえる。
+   値は向こうの app.css の sycs-light / sycs-dark テーマから写した。 */
+@plugin 'daisyui' {
+  themes: false;
 }
 
-:root {
-  --sh-class: #7aa2f7;
-  --sh-sign: #89ddff;
-  --sh-string: #9ece6a;
-  --sh-keyword: #bb9af7;
-  --sh-comment: #565f89;
-  --sh-jsxliterals: #7aa2f7;
-  --sh-property: #73daca;
-  --sh-entity: #e0af68;
+@plugin 'daisyui/theme' {
+  name: 'sycs-light';
+  default: true;
+  color-scheme: light;
+  --color-base-100: #fff;
+  --color-base-200: #f0f4f9;
+  --color-base-300: #dde3ea;
+  --color-base-content: #1f1f1f;
+  --color-primary: #0b57d0;
+  --color-primary-content: #fff;
+  --color-secondary: #c2e7ff;
+  --color-secondary-content: #001d35;
+  --color-accent: #146c2e;
+  --color-accent-content: #fff;
+  --color-neutral: #303030;
+  --color-neutral-content: #f2f2f2;
+  --color-info: #00639b;
+  --color-info-content: #fff;
+  --color-success: #146c2e;
+  --color-success-content: #fff;
+  --color-warning: #8f4e00;
+  --color-warning-content: #fff;
+  --color-error: #b3261e;
+  --color-error-content: #fff;
+  --radius-selector: 1rem;
+  --radius-field: 2rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'sycs-dark';
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #1e1f20;
+  --color-base-200: #131314;
+  --color-base-300: #333537;
+  --color-base-content: #e3e3e3;
+  --color-primary: #a8c7fa;
+  --color-primary-content: #062e6f;
+  --color-secondary: #004a77;
+  --color-secondary-content: #c2e7ff;
+  --color-accent: #6dd58c;
+  --color-accent-content: #0a3818;
+  --color-neutral: #e3e3e3;
+  --color-neutral-content: #303030;
+  --color-info: #7fcfff;
+  --color-info-content: #035;
+  --color-success: #6dd58c;
+  --color-success-content: #0a3818;
+  --color-warning: #ffb870;
+  --color-warning-content: #4c2700;
+  --color-error: #f2b8b5;
+  --color-error-content: #601410;
+  --radius-selector: 1rem;
+  --radius-field: 2rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans JP',
+    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', Meiryo,
+    sans-serif;
+}
+
+/* 暗い画面では、ページの地を一段暗く・カードを一段明るくする（向こうと同じ並び） */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: var(--color-base-200);
+  }
 }
 
 html {
@@ -20,106 +92,66 @@ html {
   scrollbar-gutter: stable;
 }
 
-body {
-  text-rendering: optimizeLegibility;
-}
-
 h1,
 h2,
-h3,
-h4 {
+h3 {
   text-wrap: balance;
 }
 
-pre {
-  background-color: #16161e;
-  border-radius: 0.5rem;
-  overflow-x: auto;
-  padding: 1rem;
-  margin: 1.5rem 0;
-  line-height: 1;
+p,
+li {
+  line-break: strict;
 }
 
-pre::-webkit-scrollbar {
-  display: none;
+/* MDX の記事本文 */
+.article h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
-
-pre {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+.article h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
 }
-
-code {
-  font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
-  font-size: 14px;
-  padding: 0.2em 0.4em;
-  border-radius: 0.3em;
-  background-color: var(--color-gray-100);
+.article p,
+.article li {
+  line-height: 1.85;
 }
-
-pre code {
-  background-color: transparent;
-  padding: 0;
-  border: none;
-  font-size: 14px;
-  line-height: 1.5;
+.article p {
+  margin-top: 1rem;
 }
-
-pre code > span .sh__token--identifier {
-  color: white !important;
+.article ul,
+.article ol {
+  margin-top: 1rem;
+  padding-left: 1.25rem;
 }
-
-code:not(pre code) span {
-  font-weight: 500;
-  color: black !important;
+.article ul {
+  list-style: disc;
 }
-
-@media (prefers-color-scheme: dark) {
-  code {
-    font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
-    font-size: 14px;
-    padding: 0.2em 0.4em;
-    border-radius: 0.3em;
-    background-color: var(--color-zinc-800);
-  }
-
-  code:not(pre code) span {
-    color: var(--color-zinc-100) !important;
-  }
+.article ol {
+  list-style: decimal;
 }
-
-pre code span {
-  font-weight: 500;
+.article li + li {
+  margin-top: 0.35rem;
 }
-
-hr {
-  color: var(--color-gray-200);
+.article li::marker {
+  color: color-mix(in oklab, var(--color-base-content) 45%, transparent);
 }
-
-/* Remove Safari input shadow on mobile */
-input[type='text'],
-input[type='email'] {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
+.article a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
-
-table {
-  display: block;
-  max-width: fit-content;
-  overflow-x: auto;
-  white-space: nowrap;
-  text-align: left;
+.article img {
+  margin-top: 1.5rem;
+  border-radius: var(--radius-box);
+  border: var(--border) solid var(--color-base-300);
 }
-th,
-td {
-  padding: 0.25rem 1.25rem 0.25rem 0;
-}
-
-th {
-  font-weight: 500;
-}
-
-img {
-  border-radius: 0.5rem;
+.article hr {
+  margin: 2.5rem 0;
+  border-color: var(--color-base-300);
 }
