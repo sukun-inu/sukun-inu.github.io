@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 290" width="420" height="290" role="img" aria-label="前は値が変わらなくても1秒に50回以上送っていた。後は変わったときだけまとめて送る">
+<title>前は値が変わらなくても1秒に50回以上送っていた。後は変わったときだけまとめて送る</title>
+<style>
+  svg { --fg:#1f1f1f; --mut:#5f6368; --line:#9aa0a6; --box:#f0f4f9; --acc:#0b57d0; --accbg:#c2e7ff; --bad:#b3261e; --badbg:#f9dedc; }
+  @media (prefers-color-scheme: dark) {
+    svg { --fg:#e3e3e3; --mut:#a8abb0; --line:#80868b; --box:#333537; --acc:#a8c7fa; --accbg:#004a77; --bad:#f2b8b5; --badbg:#601410; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", sans-serif; fill: var(--fg); }
+  .t { font-size: 15px; font-weight: 600; }
+  .s { font-size: 12.5px; fill: var(--mut); }
+  .h { font-size: 13px; font-weight: 600; fill: var(--mut); }
+  .n { font-size: 15px; font-weight: 600; }
+  .na { font-size: 15px; font-weight: 700; fill: var(--acc); }
+  .bx { fill: var(--box); }
+  .ba { fill: var(--accbg); stroke: var(--acc); stroke-width: 1.5; }
+  .bb { fill: var(--badbg); stroke: var(--bad); stroke-width: 1.5; }
+  .ln { stroke: var(--line); stroke-width: 1.5; fill: none; }
+  .la { stroke: var(--acc); stroke-width: 2; fill: none; }
+  .lb { stroke: var(--bad); stroke-width: 2; fill: none; }
+  .ah { fill: var(--line); } .aha { fill: var(--acc); } .ahb { fill: var(--bad); }
+  .bar0 { fill: var(--line); opacity: .45; } .bar1 { fill: var(--acc); }
+</style>
+<text class="t" x="10" y="20" text-anchor="start">前</text>
+<rect class="bx" x="10" y="32" width="190" height="50" rx="8"/>
+<text class="t" x="105.0" y="62.0" text-anchor="middle">グラス・瓶など</text>
+<line class="lb" x1="105" y1="82" x2="105.0" y2="101.0"/><polygon class="ahb" points="105,110 100.5,101.0 109.5,101.0"/>
+<rect class="bb" x="10" y="110" width="190" height="66" rx="8"/>
+<text class="t" x="105.0" y="139.5" text-anchor="middle">値が変わらなくても</text>
+<text class="s" x="105.0" y="158.5" text-anchor="middle">1秒に50回以上送る</text>
+<line class="lb" x1="105" y1="176" x2="105.0" y2="195.0"/><polygon class="ahb" points="105,204 100.5,195.0 109.5,195.0"/>
+<rect class="bx" x="10" y="204" width="190" height="50" rx="8"/>
+<text class="t" x="105.0" y="234.0" text-anchor="middle">ほかの人の画面</text>
+<text class="s" x="105" y="278" text-anchor="middle">人が増えると通信が詰まる</text>
+<text class="t" x="220" y="20" text-anchor="start">後</text>
+<rect class="bx" x="220" y="32" width="190" height="50" rx="8"/>
+<text class="t" x="315.0" y="62.0" text-anchor="middle">グラス・瓶など</text>
+<line class="la" x1="315" y1="82" x2="315.0" y2="101.0"/><polygon class="aha" points="315,110 310.5,101.0 319.5,101.0"/>
+<rect class="ba" x="220" y="110" width="190" height="66" rx="8"/>
+<text class="t" x="315.0" y="139.5" text-anchor="middle">変わったときだけ</text>
+<text class="s" x="315.0" y="158.5" text-anchor="middle">まとめて送る</text>
+<line class="la" x1="315" y1="176" x2="315.0" y2="195.0"/><polygon class="aha" points="315,204 310.5,195.0 319.5,195.0"/>
+<rect class="bx" x="220" y="204" width="190" height="50" rx="8"/>
+<text class="t" x="315.0" y="234.0" text-anchor="middle">ほかの人の画面</text>
+<text class="s" x="315" y="278" text-anchor="middle">通信の上限の約半分で収まる</text>
+</svg>

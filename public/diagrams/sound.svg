@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 356" width="420" height="356" role="img" aria-label="動画の音を取り込み、直接の音・壁や床の反射・残響に分けて、聞く人の位置ごとに計算して鳴らし直す">
+<title>動画の音を取り込み、直接の音・壁や床の反射・残響に分けて、聞く人の位置ごとに計算して鳴らし直す</title>
+<style>
+  svg { --fg:#1f1f1f; --mut:#5f6368; --line:#9aa0a6; --box:#f0f4f9; --acc:#0b57d0; --accbg:#c2e7ff; --bad:#b3261e; --badbg:#f9dedc; }
+  @media (prefers-color-scheme: dark) {
+    svg { --fg:#e3e3e3; --mut:#a8abb0; --line:#80868b; --box:#333537; --acc:#a8c7fa; --accbg:#004a77; --bad:#f2b8b5; --badbg:#601410; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", sans-serif; fill: var(--fg); }
+  .t { font-size: 15px; font-weight: 600; }
+  .s { font-size: 12.5px; fill: var(--mut); }
+  .h { font-size: 13px; font-weight: 600; fill: var(--mut); }
+  .n { font-size: 15px; font-weight: 600; }
+  .na { font-size: 15px; font-weight: 700; fill: var(--acc); }
+  .bx { fill: var(--box); }
+  .ba { fill: var(--accbg); stroke: var(--acc); stroke-width: 1.5; }
+  .bb { fill: var(--badbg); stroke: var(--bad); stroke-width: 1.5; }
+  .ln { stroke: var(--line); stroke-width: 1.5; fill: none; }
+  .la { stroke: var(--acc); stroke-width: 2; fill: none; }
+  .lb { stroke: var(--bad); stroke-width: 2; fill: none; }
+  .ah { fill: var(--line); } .aha { fill: var(--acc); } .ahb { fill: var(--bad); }
+  .bar0 { fill: var(--line); opacity: .45; } .bar1 { fill: var(--acc); }
+</style>
+<rect class="bx" x="110" y="10" width="200" height="50" rx="8"/>
+<text class="t" x="210.0" y="40.0" text-anchor="middle">動画の音</text>
+<line class="ln" x1="210" y1="60" x2="210.0" y2="79.0"/><polygon class="ah" points="210,88 205.5,79.0 214.5,79.0"/>
+<rect class="ba" x="70" y="88" width="280" height="58" rx="8"/>
+<text class="t" x="210.0" y="113.5" text-anchor="middle">いったん取り込む</text>
+<text class="s" x="210.0" y="132.5" text-anchor="middle">VRChatの標準では響きを付けられないため</text>
+<line class="ln" x1="210" y1="146" x2="82.8" y2="175.9"/><polygon class="ah" points="74,178 81.7,171.6 83.8,180.3"/>
+<rect class="bx" x="10" y="178" width="128" height="62" rx="8"/>
+<text class="t" x="74.0" y="205.5" text-anchor="middle">直接の音</text>
+<text class="s" x="74.0" y="224.5" text-anchor="middle">向きと遮りで変わる</text>
+<line class="ln" x1="74" y1="240" x2="201.2" y2="269.9"/><polygon class="ah" points="210,272 200.2,274.3 202.3,265.6"/>
+<line class="ln" x1="210" y1="146" x2="211.4" y2="169.0"/><polygon class="ah" points="212,178 206.9,169.3 215.9,168.7"/>
+<rect class="bx" x="148" y="178" width="128" height="62" rx="8"/>
+<text class="t" x="212.0" y="205.5" text-anchor="middle">壁や床の反射</text>
+<text class="s" x="212.0" y="224.5" text-anchor="middle">鏡に映した位置から</text>
+<line class="ln" x1="212" y1="240" x2="210.6" y2="263.0"/><polygon class="ah" points="210,272 206.1,262.7 215.1,263.3"/>
+<line class="ln" x1="210" y1="146" x2="341.2" y2="176.0"/><polygon class="ah" points="350,178 340.2,180.4 342.2,171.6"/>
+<rect class="bx" x="286" y="178" width="128" height="62" rx="8"/>
+<text class="t" x="350.0" y="205.5" text-anchor="middle">残響</text>
+<text class="s" x="350.0" y="224.5" text-anchor="middle">店内171か所で計算</text>
+<line class="ln" x1="350" y1="240" x2="218.8" y2="270.0"/><polygon class="ah" points="210,272 217.8,265.6 219.8,274.4"/>
+<rect class="ba" x="110" y="272" width="200" height="50" rx="8"/>
+<text class="t" x="210.0" y="302.0" text-anchor="middle">聞く人の耳</text>
+<text class="s" x="210" y="344" text-anchor="middle">位置ごとに計算して鳴らし直す</text>
+</svg>

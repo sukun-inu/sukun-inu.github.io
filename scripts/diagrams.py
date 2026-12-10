@@ -143,4 +143,45 @@ for i, (t, s_, c) in enumerate(steps):
     y += 80
 b.append(text(210, y + 4, "声は別の通り道（playit.gg）で。こちらも家のIPは出ない", "s", "middle"))
 open(os.path.join(OUT, "minecraft.svg"), "w", encoding="utf-8").write(svg(W, y + 16, "\n".join(b), "プレイヤーからTCPShield、家のルーター、入口のVelocity、ゲームのPaperへ。各段で攻撃や不正を弾く"))
+
+# ---------- 6. 同期: 前と後 ----------
+b = []
+for x, label, cls, ln, ah, lines, foot in (
+    (10, "前", "bb", "lb", "ahb", ["値が変わらなくても", "1秒に50回以上送る"], "人が増えると通信が詰まる"),
+    (220, "後", "ba", "la", "aha", ["変わったときだけ", "まとめて送る"], "通信の上限の約半分で収まる"),
+):
+    b.append(text(x, 20, label, "t"))
+    b.append(box(x, 32, 190, 50, "グラス・瓶など"))
+    b.append(arrow(x + 95, 82, x + 95, 110, ln, ah))
+    b.append(box(x, 110, 190, 66, lines[0], lines[1], cls))
+    b.append(arrow(x + 95, 176, x + 95, 204, ln, ah))
+    b.append(box(x, 204, 190, 50, "ほかの人の画面"))
+    b.append(text(x + 95, 278, foot, "s", "middle"))
+open(os.path.join(OUT, "sync.svg"), "w", encoding="utf-8").write(svg(W, 290, "\n".join(b), "前は値が変わらなくても1秒に50回以上送っていた。後は変わったときだけまとめて送る"))
+
+# ---------- 7. 音 ----------
+b = []
+b.append(box(110, 10, 200, 50, "動画の音"))
+b.append(arrow(210, 60, 210, 88))
+b.append(box(70, 88, 280, 58, "いったん取り込む", "VRChatの標準では響きを付けられないため", "ba"))
+for i, (t, s_) in enumerate((("直接の音", "向きと遮りで変わる"), ("壁や床の反射", "鏡に映した位置から"), ("残響", "店内171か所で計算"))):
+    x = 10 + i * 138
+    b.append(arrow(210, 146, x + 64, 178))
+    b.append(box(x, 178, 128, 62, t, s_))
+    b.append(arrow(x + 64, 240, 210, 272))
+b.append(box(110, 272, 200, 50, "聞く人の耳", None, "ba"))
+b.append(text(210, 344, "位置ごとに計算して鳴らし直す", "s", "middle"))
+open(os.path.join(OUT, "sound.svg"), "w", encoding="utf-8").write(svg(W, 356, "\n".join(b), "動画の音を取り込み、直接の音・壁や床の反射・残響に分けて、聞く人の位置ごとに計算して鳴らし直す"))
+
+# ---------- 8. Quest ----------
+b = []
+b.append(box(110, 10, 200, 58, "PC版", "ふだん直すのはこちらだけ"))
+b.append(arrow(210, 68, 210, 96))
+b.append(f'<rect class="ba" x="40" y="96" width="340" height="150" rx="8"/>')
+b.append(text(210, 122, "自動で作り直す道具", "t", "middle"))
+for i, t in enumerate(("Questで使えない描き方を置き換える", "遠くの物を消す距離を決め直す", "PCの色味（ポストプロセス）を再現する", "画像を小さくする")):
+    b.append(text(64, 152 + i * 24, "・" + t, "s"))
+b.append(arrow(210, 246, 210, 274))
+b.append(box(110, 274, 200, 58, "Quest版", "64.0MB（上限100MB）"))
+open(os.path.join(OUT, "quest.svg"), "w", encoding="utf-8").write(svg(W, 342, "\n".join(b), "PC版から道具でQuest版を自動で作る。使えない描き方の置き換え、消す距離、色味の再現、画像の縮小"))
 print(sorted(os.listdir(OUT)))
