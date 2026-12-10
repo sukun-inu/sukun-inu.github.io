@@ -35,6 +35,15 @@ const SERVICES = [
 const GLOW = { gradientFrom: '#fbbf24', gradientTo: '#f97316', gradientColor: '#f59e0b', gradientOpacity: 0.12 };
 
 function Thumb({ w, tall = false }: { w: Work; tall?: boolean }) {
+  if (w.loop) {
+    const h = tall ? 'h-72 sm:h-96' : 'h-56';
+    return (
+      <>
+        <video src={w.loop} poster={w.loopPoster ?? w.img} autoPlay loop muted playsInline aria-hidden="true" className={cn('w-full border-b object-cover motion-reduce:hidden print:hidden', h)} />
+        <img src={w.loopPoster ?? w.img} alt={w.alt} className={cn('hidden w-full border-b object-cover motion-reduce:block print:block', h)} />
+      </>
+    );
+  }
   return w.diagram ? (
     <div className={cn('flex items-center justify-center border-b p-5', tall ? 'h-80' : 'h-56')}>
       <img src={w.thumb ?? w.img} alt={w.alt} className="max-h-full w-auto" />

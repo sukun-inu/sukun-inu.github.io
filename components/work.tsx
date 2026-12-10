@@ -6,6 +6,7 @@ import { ScrollProgress } from '@/components/ui/scroll-progress';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { VideoPreview } from '@/components/video-preview';
 
 export type Stat = { value: string; label: string };
 export type Block = {
@@ -34,6 +35,9 @@ export type Work = {
   diagram?: boolean;
   /** 動画があれば、大きい写真の代わりに再生できる形で出す（img は表紙に使う） */
   video?: string;
+  /** 動画の、音なしで流しておく短いループ */
+  loop?: string;
+  loopPoster?: string;
   stats: Stat[];
   blocks: Block[];
   links?: { label: string; href: string }[];
@@ -169,7 +173,9 @@ export function WorkPage({ work, Detail }: { work: Work; Detail?: React.Componen
 
       <BlurFade delay={0.1}>
         <div className="mt-8 overflow-x-auto rounded-xl border">
-          {work.video ? (
+          {work.video && work.loop ? (
+            <VideoPreview loop={work.loop} full={work.video} poster={work.loopPoster ?? work.img} label={work.title} />
+          ) : work.video ? (
             <video src={work.video} poster={work.img} controls playsInline preload="none" className="w-full bg-black" />
           ) : work.diagram ? (
             <div className="p-4 sm:p-6">
