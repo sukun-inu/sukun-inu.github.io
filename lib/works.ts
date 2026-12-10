@@ -81,7 +81,8 @@ export const dc3: Work = {
   title: '改変支援チーム「DC3」の、告知映像',
   why: 'VRChatの改変（UnityやBlenderでの作業）を手伝うチーム「DC3」のメンバーとして、映像を担当しました。ディレクションは別のメンバーが決め、それをもとに演出や細かい表現を考えて、AviUtlで仕上げました。当時は「Kawasaki Ryo」の名義で参加していました。',
   img: '/dc3/frame.jpg',
-  alt: '告知映像の1場面。白い光が差し込むコンクリートの部屋',
+  video: '/dc3/dc3.mp4',
+  alt: '告知映像（約2分20秒、音あり）',
   stats: [
     { value: '2024年12月', label: '公開' },
     { value: '約2分20秒', label: '長さ' },

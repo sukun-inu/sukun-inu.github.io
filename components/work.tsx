@@ -32,6 +32,8 @@ export type Work = {
   /** トップのカードに出す小さい図（無ければ img） */
   thumb?: string;
   diagram?: boolean;
+  /** 動画があれば、大きい写真の代わりに再生できる形で出す（img は表紙に使う） */
+  video?: string;
   stats: Stat[];
   blocks: Block[];
   links?: { label: string; href: string }[];
@@ -167,7 +169,9 @@ export function WorkPage({ work, Detail }: { work: Work; Detail?: React.Componen
 
       <BlurFade delay={0.1}>
         <div className="mt-8 overflow-x-auto rounded-xl border">
-          {work.diagram ? (
+          {work.video ? (
+            <video src={work.video} poster={work.img} controls playsInline preload="none" className="w-full bg-black" />
+          ) : work.diagram ? (
             <div className="p-4 sm:p-6">
               <img src={work.img} alt={work.alt} className="mx-auto w-full min-w-[680px] max-w-[760px]" />
             </div>
