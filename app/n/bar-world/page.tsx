@@ -32,10 +32,10 @@ function Wide({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-function Photo({ src, alt, caption }: { src: string; alt: string; caption: string }) {
+function Photo({ src, alt, caption, natural, className = '' }: { src: string; alt: string; caption: string; natural?: boolean; className?: string }) {
   return (
-    <figure className="card overflow-hidden border border-base-300 bg-base-100">
-      <img src={src} alt={alt} className="aspect-video w-full object-cover" />
+    <figure className={`card overflow-hidden border border-base-300 bg-base-100 ${className}`}>
+      <img src={src} alt={alt} loading="lazy" className={natural ? 'w-full' : 'aspect-video w-full object-cover'} />
       <figcaption className="p-4 text-sm leading-relaxed text-base-content/75">{caption}</figcaption>
     </figure>
   );
@@ -123,6 +123,23 @@ export default function Page() {
 
       <Section title="作ったものの全体" lead="見た目のほかに、店を回すための仕組みを一通り作りました。">
         <Wide src="/diagrams/bar-map.svg" alt="店の仕組みの地図" />
+      </Section>
+
+      <Section
+        title="お店で実際に動くもの"
+        lead="スタッフ向けの提供マニュアルに載せた画面です。注ぐ・混ぜる・飾る・呼ぶまで、店員が手を動かす所はひと通り動きます。"
+      >
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Photo className="sm:col-span-2" natural src="/bar/manual/01_map.jpg" alt="作業台を真上から見た図" caption="作業台を真上から。何をどこに置くかまで決め、手の届く順に並べた。" />
+          <Photo src="/bar/manual/17_pour.jpg" alt="瓶からグラスへ1メジャー注ぐところ" caption="瓶を近づけて押すと1メジャー。瓶は自分でグラスへ傾き、量は10個の丸で出る。" />
+          <Photo src="/bar/manual/09_layers.jpg" alt="2層のカクテルと、3色目で濁ったカクテル" caption="色の違うお酒を順に注ぐと2層。3色目は上の層に混ざって濁る。" />
+          <Photo src="/bar/manual/23_shaker.jpg" alt="シェーカーからグラスへ注ぐところ" caption="シェーカーはフタを開けて材料を入れ、閉めて振り、グラスの近くで全部注ぐ。" />
+          <Photo src="/bar/manual/16_server.jpg" alt="ビールサーバーから泡の立つビールを注ぐところ" caption="受け皿にグラスを置いてサーバーを押すと、泡の立つビール。" />
+          <Photo className="sm:col-span-2" natural src="/bar/manual/24_garnish.jpg" alt="カクテル・ロック・ハイボールに飾りを付けた例" caption="飾り。レモンとライムは縁に、サクランボとオリーブはピックごとグラスの中に。" />
+          <Photo src="/bar/manual/12_bell.jpg" alt="テーブルの上の呼び出し中の表示と席番号" caption="お客さんがベルを押すと「呼び出し中」が出て、店員が近づくと消える。" />
+          <Photo src="/bar/manual/11_callboard.jpg" alt="スタッフ用の呼び出し表。3番が赤く光っている" caption="作業台の前の呼び出し表でも番号が光る。どちらもスタッフにだけ見える。" />
+          <Photo className="sm:col-span-2" natural src="/bar/manual/20_drinks.jpg" alt="ウイスキー・ハイボール・2層のカクテル・メロン・生ビール" caption="できあがりの例。ウイスキー、ハイボール、本日のカクテル、メロン、生ビール。" />
+        </div>
       </Section>
 
       <Section title="動くこと、重くならないこと">
