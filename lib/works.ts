@@ -113,6 +113,12 @@ export const infra: Work = {
     { value: '約2秒', label: 'DBの引き継ぎ' },
     { value: '0', label: '家に開けたWebの入口' }
   ],
+  gallery: [
+    { src: '/infra/rack.jpg', alt: '自宅の棚。古いサーバー機とPCの3台、その上にUPSとスイッチとルーター', caption: '自宅の3台。古いサーバー機とPCを集めて、UPS（停電対策の電源）とスイッチと一緒に棚にまとめた。' },
+    { src: '/infra/discord.jpg', alt: 'Discordに届いた、更新と再起動の知らせ', caption: '毎朝の更新と再起動は自動。台ごとの結果（適用した数・再起動したか・理由）がDiscordに届く。' },
+    { src: '/infra/proxmox.jpg', alt: 'Proxmoxの管理画面。3台がオンラインで、DNS・k3s・自動テストの機械などが動いている', caption: '3台をまとめて管理する画面（Proxmox）。DNS・k3s・自動テストの機械・Minecraftなどを、台ごとに分けて動かしている。', wide: true },
+    { src: '/infra/netdata.jpg', alt: 'Netdataの画面。全部の台のCPU・メモリ・ディスク・通信', caption: '全部の台の負荷を1つの画面で見る（Netdata）。', wide: true }
+  ],
   blocks: [
     { title: 'Webの入口を家に開けない', body: '家の側からCloudflareへトンネルを張り、利用者はそこを通る。運用者だけの画面には認証を重ねた。' },
     { title: '止めて確かめる', body: 'データベースは2台。本体を実際に止めて、約2秒で控えが引き継ぐのを確かめた。' },
@@ -138,6 +144,9 @@ export const minecraft: Work = {
     { value: '5段', label: '入口の守り' },
     { value: '2つ', label: '自作プラグイン' },
     { value: '1つ', label: '外へ開けた口' }
+  ],
+  gallery: [
+    { src: '/minecraft/console.jpg', alt: 'MCSManagerのコンソール。ゲームのサーバーが起動し、GrimやClientBrand、自作のSYCS-Voiceonlyが読み込まれている', caption: '管理画面（MCSManager）で見た起動のログ。チート対策のGrim、ClientBrand、自作のSYCS-Voiceonly（Modの確かめを有効）が読み込まれ、声の口はサーバーの中だけで開いている。', wide: true }
   ],
   blocks: [
     { title: '家のIPを出さない', body: 'ゲームは攻撃よけのサービスを、声は別のトンネルを通す。どちらも家のIPは見えない。' },

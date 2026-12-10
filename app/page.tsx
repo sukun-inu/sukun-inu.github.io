@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { GitHubIcon, GITHUB } from '@/components/site';
+import { GitHubIcon, GITHUB, XIcon, X_URL } from '@/components/site';
 import { StatRow, type Work } from '@/components/work';
 import { BlurFade } from '@/components/ui/blur-fade';
 import { MagicCard } from '@/components/ui/magic-card';
@@ -145,10 +145,20 @@ export default function Home() {
           <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
             プログラムはAI（Claude）に指示を出して書いています。何を作るか決めること、動かして測ること、テストで確かめること、合わなければ戻すと決めることは自分でやります。
           </p>
-          <a href={GITHUB} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: 'lg' }), 'mt-6 px-4')}>
-            <GitHubIcon />
-            GitHub
-          </a>
+          <div id="contact" className="mt-10 scroll-mt-10 rounded-xl border p-5">
+            <h3 className="font-semibold">連絡先</h3>
+            <p className="mt-1 text-sm text-muted-foreground">お仕事の相談は、XのDMでどうぞ。</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <a href={X_URL} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: 'lg' }), 'px-4')}>
+                <XIcon />
+                @D01Ykm5h
+              </a>
+              <a href={GITHUB} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: 'lg', variant: 'outline' }), 'px-4')}>
+                <GitHubIcon />
+                GitHub
+              </a>
+            </div>
+          </div>
         </BlurFade>
       </section>
     </div>

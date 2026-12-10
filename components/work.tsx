@@ -18,6 +18,8 @@ export type Block = {
   diagram?: boolean;
 };
 
+export type Shot = { src: string; alt: string; caption: string; wide?: boolean };
+
 export type Spec = {
   title: string;
   lead?: string;
@@ -49,6 +51,8 @@ export type Work = {
   loopPoster?: string;
   stats: Stat[];
   blocks: Block[];
+  /** 実際の画面や写真 */
+  gallery?: Shot[];
   /** 仕様のくわしい所。畳まずに見せる */
   sections?: Spec[];
   links?: { label: string; href: string }[];
@@ -207,6 +211,16 @@ export function WorkPage({ work, Detail }: { work: Work; Detail?: React.Componen
             <p key={p}>{p}</p>
           ))}
         </div>
+      )}
+
+      {work.gallery && (
+        <Section title="実際の画面">
+          <div className="grid gap-4 sm:grid-cols-2">
+            {work.gallery.map((g) => (
+              <Photo key={g.src} src={g.src} alt={g.alt} caption={g.caption} natural className={g.wide ? 'sm:col-span-2' : undefined} />
+            ))}
+          </div>
+        </Section>
       )}
 
       {work.blocks.length > 0 && (

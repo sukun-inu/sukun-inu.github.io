@@ -8,6 +8,7 @@ import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 
 export const GITHUB = 'https://github.com/sukun-inu';
+export const X_URL = 'https://x.com/D01Ykm5h';
 
 const NAV = [
   { href: '/', label: 'トップ', icon: Home },
@@ -34,6 +35,12 @@ export function Navbar() {
         ))}
         <Separator orientation="vertical" className="mx-1 h-8" />
         <DockIcon className="group relative">
+          <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="X" className="flex size-full items-center justify-center">
+            <XIcon className="size-[18px]" />
+          </a>
+          <Tip>X</Tip>
+        </DockIcon>
+        <DockIcon className="group relative">
           <a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="flex size-full items-center justify-center">
             <GitHubIcon className="size-5" />
           </a>
@@ -58,9 +65,10 @@ export function Footer() {
       <Separator className="mb-6" />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="flex items-center gap-2 font-medium text-foreground"><img src="/avatar.jpg" alt="" className="size-6 rounded-full" />D01Y</span>
-        <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
-          github.com/sukun-inu
-        </a>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <a href={X_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">X @D01Ykm5h</a>
+          <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">GitHub</a>
+        </div>
       </div>
     </footer>
   );
@@ -82,4 +90,12 @@ export function PrintPrep() {
     return () => window.removeEventListener('beforeprint', open);
   }, []);
   return null;
+}
+
+export function XIcon({ className = 'size-4' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={cn(className)}>
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
 }
