@@ -68,7 +68,7 @@ export default function Home() {
         </BlurFade>
         <BlurFade delay={0.16}>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            人が入っても重くならない・壊れない状態まで仕上げるのが得意です。
+            課題解決のための手段を考えるのと雑学が好きです。
           </p>
         </BlurFade>
       </section>
