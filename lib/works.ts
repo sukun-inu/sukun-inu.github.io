@@ -75,6 +75,26 @@ export const bar: Work = {
   ]
 };
 
+export const dc3: Work = {
+  slug: 'dc3',
+  tag: '映像（チーム）',
+  title: '改変支援チーム「DC3」の、告知映像',
+  why: 'VRChatの改変（UnityやBlenderでの作業）を手伝うチーム「DC3」のメンバーとして、映像を担当しました。ディレクションは別のメンバーが決め、それをもとに演出や細かい表現を考えて、AviUtlで仕上げました。',
+  img: '/dc3/frame.jpg',
+  alt: '告知映像の1場面。白い光が差し込むコンクリートの部屋',
+  stats: [
+    { value: '2024年12月', label: '公開' },
+    { value: '約2分20秒', label: '長さ' },
+    { value: '1.1万回', label: '告知の投稿の表示' },
+    { value: 'AviUtl', label: '作り' }
+  ],
+  blocks: [
+    { title: '方向を受け取り、見せ方を詰める', body: 'ディレクションをもとに、光や字幕の出し方などの演出と、細かい所の調整を担当した。' },
+    { title: 'チームの始まりに使われた', body: 'サービス開始の告知に使われ、投稿は1.1万回表示された（2026年12月時点）。' }
+  ],
+  links: [{ label: 'X で見る', href: 'https://x.com/daiki01547/status/1871591953944764920' }]
+};
+
 export const infra: Work = {
   slug: 'infra',
   tag: 'サーバー基盤',
@@ -172,4 +192,4 @@ export const nas: Work = {
 };
 
 /** トップに並べる順 */
-export const works = [bar, infra, minecraft, rakuprints, nas];
+export const works = [bar, dc3, infra, minecraft, rakuprints, nas];
