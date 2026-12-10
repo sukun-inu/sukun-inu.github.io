@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" role="img" aria-label="自作の光の焼き込みの流れ。並べる、場面を取り出す、GPUで光を追いかける、ノイズ除去などの仕上げ">
+<title>自作の光の焼き込みの流れ。並べる、場面を取り出す、GPUで光を追いかける、ノイズ除去などの仕上げ</title>
+<style>
+  svg { --fg:#1f1f1f; --mut:#5f6368; --line:#9aa0a6; --box:#f0f4f9; --acc:#0b57d0; --accbg:#c2e7ff; --bad:#b3261e; --badbg:#f9dedc; }
+  @media (prefers-color-scheme: dark) {
+    svg { --fg:#e3e3e3; --mut:#a8abb0; --line:#80868b; --box:#333537; --acc:#a8c7fa; --accbg:#004a77; --bad:#f2b8b5; --badbg:#601410; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", sans-serif; fill: var(--fg); }
+  .t { font-size: 15px; font-weight: 600; }
+  .s { font-size: 12.5px; fill: var(--mut); }
+  .h { font-size: 13px; font-weight: 600; fill: var(--mut); }
+  .n { font-size: 15px; font-weight: 600; }
+  .na { font-size: 15px; font-weight: 700; fill: var(--acc); }
+  .bx { fill: var(--box); }
+  .ba { fill: var(--accbg); stroke: var(--acc); stroke-width: 1.5; }
+  .bb { fill: var(--badbg); stroke: var(--bad); stroke-width: 1.5; }
+  .ln { stroke: var(--line); stroke-width: 1.5; fill: none; }
+  .la { stroke: var(--acc); stroke-width: 2; fill: none; }
+  .lb { stroke: var(--bad); stroke-width: 2; fill: none; }
+  .ah { fill: var(--line); } .aha { fill: var(--acc); } .ahb { fill: var(--bad); }
+  .bar0 { fill: var(--line); opacity: .45; } .bar1 { fill: var(--acc); }
+</style>
+<rect class="bx" x="10" y="40" width="170" height="84" rx="8"/>
+<text class="t" x="95.0" y="70.0" text-anchor="middle">1 並べる</text>
+<text class="s" x="95.0" y="89.0" text-anchor="middle">Unityに入れ物だけ</text>
+<text class="s" x="95.0" y="106.0" text-anchor="middle">作らせる</text>
+<line class="ln" x1="180" y1="82" x2="194.0" y2="82.0"/><polygon class="ah" points="203,82 194.0,86.5 194.0,77.5"/>
+<rect class="bx" x="203" y="40" width="170" height="84" rx="8"/>
+<text class="t" x="288.0" y="70.0" text-anchor="middle">2 場面を取り出す</text>
+<text class="s" x="288.0" y="89.0" text-anchor="middle">物 1,230個</text>
+<text class="s" x="288.0" y="106.0" text-anchor="middle">三角形 147万・光源 279</text>
+<line class="ln" x1="373" y1="82" x2="387.0" y2="82.0"/><polygon class="ah" points="396,82 387.0,86.5 387.0,77.5"/>
+<rect class="ba" x="396" y="40" width="170" height="84" rx="8"/>
+<text class="t" x="481.0" y="70.0" text-anchor="middle">3 光を追いかける</text>
+<text class="s" x="481.0" y="89.0" text-anchor="middle">GPUで経路追跡</text>
+<text class="s" x="481.0" y="106.0" text-anchor="middle">跳ね返り 最大12回</text>
+<line class="ln" x1="566" y1="82" x2="580.0" y2="82.0"/><polygon class="ah" points="589,82 580.0,86.5 580.0,77.5"/>
+<rect class="bx" x="589" y="40" width="170" height="84" rx="8"/>
+<text class="t" x="674.0" y="70.0" text-anchor="middle">4 仕上げ</text>
+<text class="s" x="674.0" y="89.0" text-anchor="middle">ノイズ除去・継ぎ目の</text>
+<text class="s" x="674.0" y="106.0" text-anchor="middle">縫い合わせ・すき間埋め</text>
+<text class="h" x="10" y="24" text-anchor="start">Unity標準の焼き込みをやめて、独自の設計を指示して作らせた</text>
+<line class="ln" x1="380" y1="124" x2="380.0" y2="145.0"/><polygon class="ah" points="380,154 375.5,145.0 384.5,145.0"/>
+<rect class="bx" x="150" y="154" width="220" height="64" rx="8"/>
+<text class="t" x="260.0" y="174.0" text-anchor="middle">できあがり</text>
+<text class="s" x="260.0" y="193.0" text-anchor="middle">光の絵 4096×2枚</text>
+<text class="s" x="260.0" y="210.0" text-anchor="middle">光の点（プローブ）</text>
+<rect class="bx" x="390" y="154" width="220" height="64" rx="8"/>
+<text class="t" x="500.0" y="174.0" text-anchor="middle">確かめ</text>
+<text class="s" x="500.0" y="193.0" text-anchor="middle">答えが式で出る場面と</text>
+<text class="s" x="500.0" y="210.0" text-anchor="middle">比べるテスト</text>
+<text class="s" x="380" y="246" text-anchor="middle">展開図がつぶれていた部品 434個（605個中）も、焼く前に見つけて直した</text>
+</svg>

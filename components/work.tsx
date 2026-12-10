@@ -22,6 +22,8 @@ export type Work = {
   story?: string[];
   img: string;
   alt: string;
+  /** トップのカードに出す小さい図（無ければ img） */
+  thumb?: string;
   diagram?: boolean;
   stats: Stat[];
   blocks: Block[];
@@ -67,8 +69,15 @@ export function WorkPage({ work, Detail }: { work: Work; Detail?: React.Componen
         <p className="mt-3 max-w-2xl leading-relaxed text-base-content/80">{work.why}</p>
       </header>
 
-      <div className="card mt-6 overflow-hidden border border-base-300 bg-base-100">
-        <Figure src={work.img} alt={work.alt} diagram={work.diagram} />
+      <div className="card mt-6 overflow-x-auto border border-base-300 bg-base-100">
+        {work.diagram ? (
+          <div className="p-4 sm:p-6">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={work.img} alt={work.alt} className="mx-auto w-full min-w-[680px] max-w-[760px]" />
+          </div>
+        ) : (
+          <Figure src={work.img} alt={work.alt} />
+        )}
       </div>
 
       <div className="mt-3">

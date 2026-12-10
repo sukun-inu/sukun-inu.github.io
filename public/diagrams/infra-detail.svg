@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 366" width="760" height="366" role="img" aria-label="サーバー基盤のくわしい図。利用者からCloudflareのトンネルで自宅へ。3台のPCにk3s・DNS・自動テストの機械など。アプリは2つずつ、DBは本体と控え">
+<title>サーバー基盤のくわしい図。利用者からCloudflareのトンネルで自宅へ。3台のPCにk3s・DNS・自動テストの機械など。アプリは2つずつ、DBは本体と控え</title>
+<style>
+  svg { --fg:#1f1f1f; --mut:#5f6368; --line:#9aa0a6; --box:#f0f4f9; --acc:#0b57d0; --accbg:#c2e7ff; --bad:#b3261e; --badbg:#f9dedc; }
+  @media (prefers-color-scheme: dark) {
+    svg { --fg:#e3e3e3; --mut:#a8abb0; --line:#80868b; --box:#333537; --acc:#a8c7fa; --accbg:#004a77; --bad:#f2b8b5; --badbg:#601410; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", sans-serif; fill: var(--fg); }
+  .t { font-size: 15px; font-weight: 600; }
+  .s { font-size: 12.5px; fill: var(--mut); }
+  .h { font-size: 13px; font-weight: 600; fill: var(--mut); }
+  .n { font-size: 15px; font-weight: 600; }
+  .na { font-size: 15px; font-weight: 700; fill: var(--acc); }
+  .bx { fill: var(--box); }
+  .ba { fill: var(--accbg); stroke: var(--acc); stroke-width: 1.5; }
+  .bb { fill: var(--badbg); stroke: var(--bad); stroke-width: 1.5; }
+  .ln { stroke: var(--line); stroke-width: 1.5; fill: none; }
+  .la { stroke: var(--acc); stroke-width: 2; fill: none; }
+  .lb { stroke: var(--bad); stroke-width: 2; fill: none; }
+  .ah { fill: var(--line); } .aha { fill: var(--acc); } .ahb { fill: var(--bad); }
+  .bar0 { fill: var(--line); opacity: .45; } .bar1 { fill: var(--acc); }
+</style>
+<rect class="bx" x="10" y="10" width="160" height="56" rx="8"/>
+<text class="t" x="90.0" y="34.5" text-anchor="middle">利用者</text>
+<text class="s" x="90.0" y="53.5" text-anchor="middle">ブラウザ・Discord</text>
+<line class="ln" x1="170" y1="38" x2="191.0" y2="38.0"/><polygon class="ah" points="200,38 191.0,42.5 191.0,33.5"/>
+<rect class="bx" x="200" y="10" width="300" height="56" rx="8"/>
+<text class="t" x="350.0" y="34.5" text-anchor="middle">Cloudflare</text>
+<text class="s" x="350.0" y="53.5" text-anchor="middle">攻撃よけ・回数の制限・運用者の画面に認証</text>
+<rect class="bx" x="530" y="10" width="220" height="56" rx="8"/>
+<text class="t" x="640.0" y="34.5" text-anchor="middle">GitHub</text>
+<text class="s" x="640.0" y="53.5" text-anchor="middle">直す → テスト → イメージ</text>
+<line class="ln" x1="350" y1="66" x2="350.0" y2="87.0"/><polygon class="ah" points="350,96 345.5,87.0 354.5,87.0"/>
+<text class="s" x="358" y="86" text-anchor="start">トンネル（家から外へ張る）</text>
+<line class="ln" x1="640" y1="66" x2="640.0" y2="87.0"/><polygon class="ah" points="640,96 635.5,87.0 644.5,87.0"/>
+<text class="s" x="648" y="86" text-anchor="start">5分おきに取り込む</text>
+<rect class="ln" x="10" y="96" width="740" height="258" rx="10" style="stroke-dasharray:5 4"/><text class="h" x="22" y="116" text-anchor="start">自宅（3台のPC・仮想化はProxmox）</text>
+<rect class="bx" x="26" y="126" width="220" height="96" rx="8"/>
+<text class="t" x="136.0" y="153.5" text-anchor="middle">1台目</text>
+<text class="s" x="136.0" y="172.5" text-anchor="middle">k3s（DBの控え）</text>
+<text class="s" x="136.0" y="189.5" text-anchor="middle">DNS 1</text>
+<text class="s" x="136.0" y="206.5" text-anchor="middle">自動テストの機械</text>
+<rect class="bx" x="266" y="126" width="220" height="96" rx="8"/>
+<text class="t" x="376.0" y="153.5" text-anchor="middle">2台目</text>
+<text class="s" x="376.0" y="172.5" text-anchor="middle">k3s（バックアップ）</text>
+<text class="s" x="376.0" y="189.5" text-anchor="middle">DNS 2</text>
+<text class="s" x="376.0" y="206.5" text-anchor="middle">読み上げ用のmacOS</text>
+<rect class="bx" x="506" y="126" width="220" height="96" rx="8"/>
+<text class="t" x="616.0" y="153.5" text-anchor="middle">3台目</text>
+<text class="s" x="616.0" y="172.5" text-anchor="middle">k3s（DBの本体）</text>
+<text class="s" x="616.0" y="189.5" text-anchor="middle">Minecraft</text>
+<text class="s" x="616.0" y="206.5" text-anchor="middle">Portainer（取り込み役）</text>
+<rect class="ba" x="26" y="236" width="700" height="56" rx="8"/>
+<text class="t" x="376" y="258" text-anchor="middle">k3s（3台で1つ）</text>
+<text class="s" x="376" y="278" text-anchor="middle">入口×2 ・ nginx×2 ・ 管理画面×2 ・ Web×2 ・ 配信×2 ・ Bot×2 ・ DB×2</text>
+<rect class="bx" x="26" y="300" width="340" height="44" rx="8"/>
+<text class="t" x="196.0" y="318.5" text-anchor="middle">バックアップ用のPC</text>
+<text class="s" x="196.0" y="337.5" text-anchor="middle">仮想マシンを全部、毎日・25日分</text>
+<rect class="bx" x="386" y="300" width="340" height="44" rx="8"/>
+<text class="t" x="556.0" y="318.5" text-anchor="middle">DBのダンプ</text>
+<text class="s" x="556.0" y="337.5" text-anchor="middle">毎日・14日分・戻せるか確認済み</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 346" width="760" height="346" role="img" aria-label="動画の音を取り込み、聞く人の位置からGPUで計算し、直接の音・壁や床の反射・残響として鳴らし直す">
+<title>動画の音を取り込み、聞く人の位置からGPUで計算し、直接の音・壁や床の反射・残響として鳴らし直す</title>
+<style>
+  svg { --fg:#1f1f1f; --mut:#5f6368; --line:#9aa0a6; --box:#f0f4f9; --acc:#0b57d0; --accbg:#c2e7ff; --bad:#b3261e; --badbg:#f9dedc; }
+  @media (prefers-color-scheme: dark) {
+    svg { --fg:#e3e3e3; --mut:#a8abb0; --line:#80868b; --box:#333537; --acc:#a8c7fa; --accbg:#004a77; --bad:#f2b8b5; --badbg:#601410; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", sans-serif; fill: var(--fg); }
+  .t { font-size: 15px; font-weight: 600; }
+  .s { font-size: 12.5px; fill: var(--mut); }
+  .h { font-size: 13px; font-weight: 600; fill: var(--mut); }
+  .n { font-size: 15px; font-weight: 600; }
+  .na { font-size: 15px; font-weight: 700; fill: var(--acc); }
+  .bx { fill: var(--box); }
+  .ba { fill: var(--accbg); stroke: var(--acc); stroke-width: 1.5; }
+  .bb { fill: var(--badbg); stroke: var(--bad); stroke-width: 1.5; }
+  .ln { stroke: var(--line); stroke-width: 1.5; fill: none; }
+  .la { stroke: var(--acc); stroke-width: 2; fill: none; }
+  .lb { stroke: var(--bad); stroke-width: 2; fill: none; }
+  .ah { fill: var(--line); } .aha { fill: var(--acc); } .ahb { fill: var(--bad); }
+  .bar0 { fill: var(--line); opacity: .45; } .bar1 { fill: var(--acc); }
+</style>
+<rect class="bx" x="10" y="30" width="170" height="64" rx="8"/>
+<text class="t" x="95.0" y="58.5" text-anchor="middle">動画プレイヤー</text>
+<text class="s" x="95.0" y="77.5" text-anchor="middle">YouTubeなどの音</text>
+<line class="ln" x1="180" y1="62" x2="201.0" y2="62.0"/><polygon class="ah" points="210,62 201.0,66.5 201.0,57.5"/>
+<rect class="ba" x="210" y="30" width="190" height="64" rx="8"/>
+<text class="t" x="305.0" y="50.0" text-anchor="middle">音を取り込む</text>
+<text class="s" x="305.0" y="69.0" text-anchor="middle">2秒ぶんためておく</text>
+<text class="s" x="305.0" y="86.0" text-anchor="middle">（標準では響きが付かない）</text>
+<line class="ln" x1="400" y1="62" x2="421.0" y2="62.0"/><polygon class="ah" points="430,62 421.0,66.5 421.0,57.5"/>
+<rect class="ba" x="430" y="30" width="320" height="64" rx="8"/>
+<text class="t" x="590.0" y="50.0" text-anchor="middle">聞く人の位置から計算（GPU）</text>
+<text class="s" x="590.0" y="69.0" text-anchor="middle">遮る物・反射の道筋・スピーカーの向き</text>
+<text class="s" x="590.0" y="86.0" text-anchor="middle">0.1秒ごと。重い計算はCPUから移した</text>
+<line class="ln" x1="590" y1="94" x2="139.0" y2="129.3"/><polygon class="ah" points="130,130 138.6,124.8 139.3,133.8"/>
+<rect class="bx" x="10" y="130" width="240" height="86" rx="8"/>
+<text class="t" x="130.0" y="152.5" text-anchor="middle">直接の音</text>
+<text class="s" x="130.0" y="171.5" text-anchor="middle">スピーカーの向き</text>
+<text class="s" x="130.0" y="188.5" text-anchor="middle">回り込み・空気で減る高音</text>
+<text class="s" x="130.0" y="205.5" text-anchor="middle">届くまでの遅れ</text>
+<line class="ln" x1="130" y1="216" x2="371.1" y2="250.7"/><polygon class="ah" points="380,252 370.5,255.2 371.7,246.3"/>
+<line class="ln" x1="590" y1="94" x2="388.9" y2="128.5"/><polygon class="ah" points="380,130 388.1,124.0 389.6,132.9"/>
+<rect class="bx" x="260" y="130" width="240" height="86" rx="8"/>
+<text class="t" x="380.0" y="152.5" text-anchor="middle">壁や床の反射</text>
+<text class="s" x="380.0" y="171.5" text-anchor="middle">鏡に映した位置から</text>
+<text class="s" x="380.0" y="188.5" text-anchor="middle">大きい順に6本</text>
+<text class="s" x="380.0" y="205.5" text-anchor="middle">材質で強さを変える</text>
+<line class="ln" x1="380" y1="216" x2="380.0" y2="243.0"/><polygon class="ah" points="380,252 375.5,243.0 384.5,243.0"/>
+<line class="ln" x1="590" y1="94" x2="623.3" y2="124.0"/><polygon class="ah" points="630,130 620.3,127.3 626.3,120.6"/>
+<rect class="bx" x="510" y="130" width="240" height="86" rx="8"/>
+<text class="t" x="630.0" y="152.5" text-anchor="middle">残響</text>
+<text class="s" x="630.0" y="171.5" text-anchor="middle">店内171か所で</text>
+<text class="s" x="630.0" y="188.5" text-anchor="middle">音の跳ね返りを計算</text>
+<text class="s" x="630.0" y="205.5" text-anchor="middle">低音のこもりも計算</text>
+<line class="ln" x1="630" y1="216" x2="388.9" y2="250.7"/><polygon class="ah" points="380,252 388.3,246.3 389.5,255.2"/>
+<rect class="ba" x="260" y="252" width="240" height="50" rx="8"/>
+<text class="t" x="380.0" y="282.0" text-anchor="middle">聞く人の耳</text>
+<text class="s" x="10" y="332" text-anchor="start">人が動いても音程がうねらないよう、時間合わせとドップラーも計算。重いときやQuestでは、普通の鳴らし方に自動で切り替える</text>
+</svg>

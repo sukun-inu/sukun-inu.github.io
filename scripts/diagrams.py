@@ -184,4 +184,144 @@ for i, t in enumerate(("Questで使えない描き方を置き換える", "遠�
 b.append(arrow(210, 246, 210, 274))
 b.append(box(110, 274, 200, 58, "Quest版", "64.0MB（上限100MB）"))
 open(os.path.join(OUT, "quest.svg"), "w", encoding="utf-8").write(svg(W, 342, "\n".join(b), "PC版から道具でQuest版を自動で作る。使えない描き方の置き換え、消す距離、色味の再現、画像の縮小"))
+
+# ======================================================================
+# 詳しい図（横 760）。スマホでは横にスクロールして見る
+# ======================================================================
+WD = 760
+
+def group(x, y, w, h, label):
+    return (f'<rect class="ln" x="{x}" y="{y}" width="{w}" height="{h}" rx="10" style="stroke-dasharray:5 4"/>'
+            + text(x + 12, y + 20, label, "h"))
+
+# ---------- 9. 作業時間の流れ ----------
+phases = [
+    ("10/02–10/05", "土台づくり", "扉・鏡・注ぐ仕掛け・椅子・音の響き", 17),
+    ("10/08–10/10", "重さの測定とQuest版", "重さを測る仕組み・軽くする・Quest用の版", 16),
+    ("10/15–11/01", "接客の仕組み", "名札・呼び鈴・入口の壁・事務所", 13),
+    ("11/07–11/13", "整理", "重さの見直し・写真用の看板・入退室の知らせ", 17),
+    ("11/19–11/24", "集中した6日間", "飲み物の総入れ替え・2階・照明・VRの不具合", 71),
+    ("11/28–12/06", "開店まで", "音響の作り直し・光の焼き込み・大きな画面", 26),
+]
+b = []
+y = 14
+BX, BW = 250, 380
+for d, t, sub, h in phases:
+    hot = h == 71
+    b.append(text(10, y + 14, d, "s"))
+    b.append(text(10, y + 34, t, "na" if hot else "t"))
+    b.append(text(10, y + 52, sub, "s"))
+    w = BW * h / 71
+    b.append(f'<rect class="{"bar1" if hot else "bar0"}" x="{BX}" y="{y + 20}" width="{w:.1f}" height="18" rx="4"/>')
+    b.append(text(BX + w + 10, y + 34, f"約{h}時間", "na" if hot else "n"))
+    y += 70
+b.append(f'<line class="ln" x1="10" y1="{y}" x2="{WD - 10}" y2="{y}"/>')
+b.append(text(10, y + 26, "合計 約160時間（記録からの見積もり。記録の残る後半を照らし合わせると約140〜160時間）", "s"))
+b.append(text(10, y + 48, "11/20の朝から11/23の夕方までの3日半のうち、約54時間が作業。いちばん長く続けたのは13時間半", "s"))
+open(os.path.join(OUT, "bar-hours.svg"), "w", encoding="utf-8").write(svg(WD, y + 62, "\n".join(b), "作業時間の流れ。土台づくり約17時間、重さの測定とQuest版約16時間、接客の仕組み約13時間、整理約17時間、集中した6日間約71時間、開店まで約26時間"))
+
+# ---------- 10. 光の焼き込み（自作） ----------
+b = []
+steps = [
+    ("1 並べる", ["Unityに入れ物だけ", "作らせる"]),
+    ("2 場面を取り出す", ["物 1,230個", "三角形 147万・光源 279"]),
+    ("3 光を追いかける", ["GPUで経路追跡", "跳ね返り 最大12回"]),
+    ("4 仕上げ", ["ノイズ除去・継ぎ目の", "縫い合わせ・すき間埋め"]),
+]
+x = 10
+for i, (t, sub) in enumerate(steps):
+    b.append(box(x, 40, 170, 84, t, sub, "ba" if i == 2 else "bx"))
+    if i < 3:
+        b.append(arrow(x + 170, 82, x + 193, 82))
+    x += 193
+b.append(text(10, 24, "Unity標準の焼き込みをやめて、独自の設計を指示して作らせた", "h"))
+b.append(arrow(380, 124, 380, 154))
+b.append(box(150, 154, 220, 64, "できあがり", ["光の絵 4096×2枚", "光の点（プローブ）"]))
+b.append(box(390, 154, 220, 64, "確かめ", ["答えが式で出る場面と", "比べるテスト"]))
+b.append(text(380, 246, "展開図がつぶれていた部品 434個（605個中）も、焼く前に見つけて直した", "s", "middle"))
+open(os.path.join(OUT, "bar-bake.svg"), "w", encoding="utf-8").write(svg(WD, 260, "\n".join(b), "自作の光の焼き込みの流れ。並べる、場面を取り出す、GPUで光を追いかける、ノイズ除去などの仕上げ"))
+
+# ---------- 11. 音響（くわしく） ----------
+b = []
+b.append(box(10, 30, 170, 64, "動画プレイヤー", ["YouTubeなどの音"]))
+b.append(arrow(180, 62, 210, 62))
+b.append(box(210, 30, 190, 64, "音を取り込む", ["2秒ぶんためておく", "（標準では響きが付かない）"], "ba"))
+b.append(arrow(400, 62, 430, 62))
+b.append(box(430, 30, 320, 64, "聞く人の位置から計算（GPU）", ["遮る物・反射の道筋・スピーカーの向き", "0.1秒ごと。重い計算はCPUから移した"], "ba"))
+cols = [
+    (10, "直接の音", ["スピーカーの向き", "回り込み・空気で減る高音", "届くまでの遅れ"]),
+    (260, "壁や床の反射", ["鏡に映した位置から", "大きい順に6本", "材質で強さを変える"]),
+    (510, "残響", ["店内171か所で", "音の跳ね返りを計算", "低音のこもりも計算"]),
+]
+for x, t, sub in cols:
+    b.append(arrow(590, 94, x + 120, 130))
+    b.append(box(x, 130, 240, 86, t, sub))
+    b.append(arrow(x + 120, 216, 380, 252))
+b.append(box(260, 252, 240, 50, "聞く人の耳", None, "ba"))
+b.append(text(10, 332, "人が動いても音程がうねらないよう、時間合わせとドップラーも計算。重いときやQuestでは、普通の鳴らし方に自動で切り替える", "s"))
+open(os.path.join(OUT, "bar-sound.svg"), "w", encoding="utf-8").write(svg(WD, 346, "\n".join(b), "動画の音を取り込み、聞く人の位置からGPUで計算し、直接の音・壁や床の反射・残響として鳴らし直す"))
+
+# ---------- 12. 店の仕組みの地図 ----------
+b = []
+areas = [
+    ("飲み物と料理", ["1メジャー注ぐ・飲む・氷", "2層のカクテル・シェーカー", "飾り・乾杯の音"]),
+    ("接客", ["頭の上のタグ 16種類", "呼び鈴と席番号", "暗証番号の扉・同意の壁"]),
+    ("居心地", ["座ると体格に合わせる 74席", "事務所と喫煙所の防音", "動画の光でアバターを照らす"]),
+    ("音と映像", ["位置ごとに計算する音響", "日替わりの世界チャートBGM", "シアター級の大きな画面"]),
+    ("見えない所", ["変わったときだけ送る同期", "実機の重さを1分ごとに記録", "全員分の診断パネル"]),
+    ("作る道具", ["ビルド前の点検 約410項目", "Quest版の自動生成", "自作の光の焼き込み"]),
+]
+for i, (t, sub) in enumerate(areas):
+    x = 10 + (i % 3) * 250
+    y = 10 + (i // 3) * 128
+    b.append(box(x, y, 240, 116, t, sub, "ba" if i in (3, 5) else "bx"))
+open(os.path.join(OUT, "bar-map.svg"), "w", encoding="utf-8").write(svg(WD, 266, "\n".join(b), "店の仕組みの地図。飲み物と料理、接客、居心地、音と映像、見えない所、作る道具"))
+
+# ---------- 13. サーバー基盤（くわしく） ----------
+b = []
+b.append(box(10, 10, 160, 56, "利用者", ["ブラウザ・Discord"]))
+b.append(arrow(170, 38, 200, 38))
+b.append(box(200, 10, 300, 56, "Cloudflare", ["攻撃よけ・回数の制限・運用者の画面に認証"]))
+b.append(box(530, 10, 220, 56, "GitHub", ["直す → テスト → イメージ"]))
+b.append(arrow(350, 66, 350, 96))
+b.append(text(358, 86, "トンネル（家から外へ張る）", "s"))
+b.append(arrow(640, 66, 640, 96))
+b.append(text(648, 86, "5分おきに取り込む", "s"))
+b.append(group(10, 96, 740, 258, "自宅（3台のPC・仮想化はProxmox）"))
+hosts = [
+    ("1台目", ["k3s（DBの控え）", "DNS 1", "自動テストの機械"]),
+    ("2台目", ["k3s（バックアップ）", "DNS 2", "読み上げ用のmacOS"]),
+    ("3台目", ["k3s（DBの本体）", "Minecraft", "Portainer（取り込み役）"]),
+]
+for i, (t, sub) in enumerate(hosts):
+    b.append(box(26 + i * 240, 126, 220, 96, t, sub))
+b.append(f'<rect class="ba" x="26" y="236" width="700" height="56" rx="8"/>')
+b.append(text(376, 258, "k3s（3台で1つ）", "t", "middle"))
+b.append(text(376, 278, "入口×2 ・ nginx×2 ・ 管理画面×2 ・ Web×2 ・ 配信×2 ・ Bot×2 ・ DB×2", "s", "middle"))
+b.append(box(26, 300, 340, 44, "バックアップ用のPC", ["仮想マシンを全部、毎日・25日分"]))
+b.append(box(386, 300, 340, 44, "DBのダンプ", ["毎日・14日分・戻せるか確認済み"]))
+open(os.path.join(OUT, "infra-detail.svg"), "w", encoding="utf-8").write(svg(WD, 366, "\n".join(b), "サーバー基盤のくわしい図。利用者からCloudflareのトンネルで自宅へ。3台のPCにk3s・DNS・自動テストの機械など。アプリは2つずつ、DBは本体と控え"))
+
+# ---------- 14. Minecraft（くわしく） ----------
+b = []
+rows = [
+    ("遊ぶ", [("プレイヤー", "Java版・Fabric"), ("TCPShield", "攻撃よけ・IPを隠す"), ("家のルーター", "TCPShieldだけ通す"), ("入口 Velocity", "VPN・海外・bot"), ("ゲーム Paper", "チート・荒らし")]),
+    ("話す", [("プレイヤー", "Simple Voice Chat"), ("playit.gg", "UDPのトンネル"), ("", ""), ("", ""), ("声だけ受ける", "ゲームに入った人だけ")]),
+    ("管理", [("自分", "ブラウザ"), ("Cloudflare", "自分のメールだけ"), ("トンネル", "家から外へ"), ("", ""), ("管理画面", "起動・停止")]),
+]
+y = 10
+for label, cells in rows:
+    b.append(text(10, y + 34, label, "t"))
+    xs = [60, 200, 340, 480, 620]
+    prev = None
+    for x, (t, sub) in zip(xs, cells):
+        if not t:
+            continue
+        b.append(box(x, y, 130, 56, t, sub, "ba" if t in ("入口 Velocity", "playit.gg", "Cloudflare") else "bx"))
+        if prev is not None:
+            b.append(arrow(prev + 130, y + 28, x, y + 28))
+        prev = x
+    y += 76
+b.append(text(10, y + 6, "外へ開けている口は1つだけ。サーバーの中からも、家のネットワークへは出られないようにしてある", "s"))
+open(os.path.join(OUT, "minecraft-detail.svg"), "w", encoding="utf-8").write(svg(WD, y + 20, "\n".join(b), "Minecraftサーバーの3つの通り道。遊ぶ、話す、管理"))
 print(sorted(os.listdir(OUT)))

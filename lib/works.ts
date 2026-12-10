@@ -80,8 +80,9 @@ export const infra: Work = {
   tag: 'サーバー基盤',
   title: '自作のDiscord Botを、古いPC 3台で止めずに動かす',
   why: '自作のDiscord Bot「SYCS Voldemort」と、その管理画面・Webを、自宅の古いPC 3台で動かしています。どれか1台が止まっても続くように組み、実際に止めて確かめました。',
-  img: '/diagrams/infra.svg',
-  alt: '利用者からCloudflare、トンネルを通って自宅の3台へ',
+  img: '/diagrams/infra-detail.svg',
+  alt: '利用者からCloudflareのトンネルで自宅の3台へ。3台にk3s・DNS・自動テストの機械など。アプリは2つずつ、DBは本体と控え',
+  thumb: '/diagrams/infra.svg',
   diagram: true,
   stats: [
     { value: '7サーバー', label: 'Botの導入先' },
@@ -105,8 +106,9 @@ export const minecraft: Work = {
   tag: 'ゲームサーバー（趣味）',
   title: '声だけで遊ぶMinecraftサーバーを、家のIPを出さずに',
   why: '趣味で動かしている、誰でも入れるMinecraftサーバーです。話すのは声だけ。荒らし・チート・攻撃から、遊ぶ人と自宅の回線を守るように組みました。',
-  img: '/diagrams/minecraft.svg',
-  alt: 'プレイヤーからTCPShield、家のルーター、入口のVelocity、ゲームのPaperへ',
+  img: '/diagrams/minecraft-detail.svg',
+  alt: 'Minecraftサーバーの3つの通り道。遊ぶ、話す、管理',
+  thumb: '/diagrams/minecraft.svg',
   diagram: true,
   stats: [
     { value: '最大40人', label: '同時に遊べる' },

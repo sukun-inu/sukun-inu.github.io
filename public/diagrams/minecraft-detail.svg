@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 258" width="760" height="258" role="img" aria-label="Minecraftサーバーの3つの通り道。遊ぶ、話す、管理">
+<title>Minecraftサーバーの3つの通り道。遊ぶ、話す、管理</title>
+<style>
+  svg { --fg:#1f1f1f; --mut:#5f6368; --line:#9aa0a6; --box:#f0f4f9; --acc:#0b57d0; --accbg:#c2e7ff; --bad:#b3261e; --badbg:#f9dedc; }
+  @media (prefers-color-scheme: dark) {
+    svg { --fg:#e3e3e3; --mut:#a8abb0; --line:#80868b; --box:#333537; --acc:#a8c7fa; --accbg:#004a77; --bad:#f2b8b5; --badbg:#601410; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", sans-serif; fill: var(--fg); }
+  .t { font-size: 15px; font-weight: 600; }
+  .s { font-size: 12.5px; fill: var(--mut); }
+  .h { font-size: 13px; font-weight: 600; fill: var(--mut); }
+  .n { font-size: 15px; font-weight: 600; }
+  .na { font-size: 15px; font-weight: 700; fill: var(--acc); }
+  .bx { fill: var(--box); }
+  .ba { fill: var(--accbg); stroke: var(--acc); stroke-width: 1.5; }
+  .bb { fill: var(--badbg); stroke: var(--bad); stroke-width: 1.5; }
+  .ln { stroke: var(--line); stroke-width: 1.5; fill: none; }
+  .la { stroke: var(--acc); stroke-width: 2; fill: none; }
+  .lb { stroke: var(--bad); stroke-width: 2; fill: none; }
+  .ah { fill: var(--line); } .aha { fill: var(--acc); } .ahb { fill: var(--bad); }
+  .bar0 { fill: var(--line); opacity: .45; } .bar1 { fill: var(--acc); }
+</style>
+<text class="t" x="10" y="44" text-anchor="start">遊ぶ</text>
+<rect class="bx" x="60" y="10" width="130" height="56" rx="8"/>
+<text class="t" x="125.0" y="34.5" text-anchor="middle">プレイヤー</text>
+<text class="s" x="125.0" y="53.5" text-anchor="middle">Java版・Fabric</text>
+<rect class="bx" x="200" y="10" width="130" height="56" rx="8"/>
+<text class="t" x="265.0" y="34.5" text-anchor="middle">TCPShield</text>
+<text class="s" x="265.0" y="53.5" text-anchor="middle">攻撃よけ・IPを隠す</text>
+<line class="ln" x1="190" y1="38" x2="191.0" y2="38.0"/><polygon class="ah" points="200,38 191.0,42.5 191.0,33.5"/>
+<rect class="bx" x="340" y="10" width="130" height="56" rx="8"/>
+<text class="t" x="405.0" y="34.5" text-anchor="middle">家のルーター</text>
+<text class="s" x="405.0" y="53.5" text-anchor="middle">TCPShieldだけ通す</text>
+<line class="ln" x1="330" y1="38" x2="331.0" y2="38.0"/><polygon class="ah" points="340,38 331.0,42.5 331.0,33.5"/>
+<rect class="ba" x="480" y="10" width="130" height="56" rx="8"/>
+<text class="t" x="545.0" y="34.5" text-anchor="middle">入口 Velocity</text>
+<text class="s" x="545.0" y="53.5" text-anchor="middle">VPN・海外・bot</text>
+<line class="ln" x1="470" y1="38" x2="471.0" y2="38.0"/><polygon class="ah" points="480,38 471.0,42.5 471.0,33.5"/>
+<rect class="bx" x="620" y="10" width="130" height="56" rx="8"/>
+<text class="t" x="685.0" y="34.5" text-anchor="middle">ゲーム Paper</text>
+<text class="s" x="685.0" y="53.5" text-anchor="middle">チート・荒らし</text>
+<line class="ln" x1="610" y1="38" x2="611.0" y2="38.0"/><polygon class="ah" points="620,38 611.0,42.5 611.0,33.5"/>
+<text class="t" x="10" y="120" text-anchor="start">話す</text>
+<rect class="bx" x="60" y="86" width="130" height="56" rx="8"/>
+<text class="t" x="125.0" y="110.5" text-anchor="middle">プレイヤー</text>
+<text class="s" x="125.0" y="129.5" text-anchor="middle">Simple Voice Chat</text>
+<rect class="ba" x="200" y="86" width="130" height="56" rx="8"/>
+<text class="t" x="265.0" y="110.5" text-anchor="middle">playit.gg</text>
+<text class="s" x="265.0" y="129.5" text-anchor="middle">UDPのトンネル</text>
+<line class="ln" x1="190" y1="114" x2="191.0" y2="114.0"/><polygon class="ah" points="200,114 191.0,118.5 191.0,109.5"/>
+<rect class="bx" x="620" y="86" width="130" height="56" rx="8"/>
+<text class="t" x="685.0" y="110.5" text-anchor="middle">声だけ受ける</text>
+<text class="s" x="685.0" y="129.5" text-anchor="middle">ゲームに入った人だけ</text>
+<line class="ln" x1="330" y1="114" x2="611.0" y2="114.0"/><polygon class="ah" points="620,114 611.0,118.5 611.0,109.5"/>
+<text class="t" x="10" y="196" text-anchor="start">管理</text>
+<rect class="bx" x="60" y="162" width="130" height="56" rx="8"/>
+<text class="t" x="125.0" y="186.5" text-anchor="middle">自分</text>
+<text class="s" x="125.0" y="205.5" text-anchor="middle">ブラウザ</text>
+<rect class="ba" x="200" y="162" width="130" height="56" rx="8"/>
+<text class="t" x="265.0" y="186.5" text-anchor="middle">Cloudflare</text>
+<text class="s" x="265.0" y="205.5" text-anchor="middle">自分のメールだけ</text>
+<line class="ln" x1="190" y1="190" x2="191.0" y2="190.0"/><polygon class="ah" points="200,190 191.0,194.5 191.0,185.5"/>
+<rect class="bx" x="340" y="162" width="130" height="56" rx="8"/>
+<text class="t" x="405.0" y="186.5" text-anchor="middle">トンネル</text>
+<text class="s" x="405.0" y="205.5" text-anchor="middle">家から外へ</text>
+<line class="ln" x1="330" y1="190" x2="331.0" y2="190.0"/><polygon class="ah" points="340,190 331.0,194.5 331.0,185.5"/>
+<rect class="bx" x="620" y="162" width="130" height="56" rx="8"/>
+<text class="t" x="685.0" y="186.5" text-anchor="middle">管理画面</text>
+<text class="s" x="685.0" y="205.5" text-anchor="middle">起動・停止</text>
+<line class="ln" x1="470" y1="190" x2="611.0" y2="190.0"/><polygon class="ah" points="620,190 611.0,194.5 611.0,185.5"/>
+<text class="s" x="10" y="244" text-anchor="start">外へ開けている口は1つだけ。サーバーの中からも、家のネットワークへは出られないようにしてある</text>
+</svg>

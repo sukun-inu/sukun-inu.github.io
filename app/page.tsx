@@ -25,7 +25,7 @@ function Thumb({ w, tall = false }: { w: Work; tall?: boolean }) {
   return w.diagram ? (
     <div className={`flex items-center justify-center border-b border-base-300 p-5 ${tall ? 'h-80' : 'h-56'}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={w.img} alt={w.alt} className="max-h-full w-auto" />
+      <img src={w.thumb ?? w.img} alt={w.alt} className="max-h-full w-auto" />
     </div>
   ) : (
     // eslint-disable-next-line @next/next/no-img-element
