@@ -60,7 +60,7 @@ export default function Home() {
           </div>
         </BlurFade>
         <BlurFade delay={0.08}>
-          <h1 className="mt-8 text-2xl font-semibold leading-relaxed tracking-tight sm:text-3xl sm:leading-relaxed">
+          <h1 className="mt-6 text-lg font-medium leading-relaxed sm:text-xl sm:leading-relaxed">
             <span className="inline-block">課題解決のための</span>
             <span className="inline-block">手段を考えるのと、</span>
             <span className="inline-block">雑学が好きです。</span>
