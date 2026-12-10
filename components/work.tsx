@@ -85,7 +85,7 @@ export function Header({ tag, title, lead }: { tag: string; title: string; lead:
 
 export function StatRow({ stats, small = false }: { stats: Stat[]; small?: boolean }) {
   return (
-    <dl className={cn('grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border', !small && 'sm:grid-cols-4')}>
+    <dl className={cn('grid gap-px overflow-hidden rounded-xl border bg-border', stats.length === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-2', !small && stats.length >= 4 && 'sm:grid-cols-4')}>
       {stats.map((s) => (
         <div key={s.label} className="bg-background px-4 py-3">
           <dt className="text-xs text-muted-foreground">{s.label}</dt>
