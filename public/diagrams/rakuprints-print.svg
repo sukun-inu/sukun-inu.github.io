@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 324" width="760" height="324" role="img" aria-label="RakuPrintsの印刷の流れ。ファイルを入れ、種類ごとに振り分け、用紙を確かめてから、PDFは別のプロセスで、OfficeはOfficeで刷る。失敗した分だけ刷り直せる">
+<title>RakuPrintsの印刷の流れ。ファイルを入れ、種類ごとに振り分け、用紙を確かめてから、PDFは別のプロセスで、OfficeはOfficeで刷る。失敗した分だけ刷り直せる</title>
+<style>
+  svg { --fg:#171717; --mut:#666666; --line:#a3a3a3; --box:#f5f5f5; --acc:#b45309; --accbg:#fef3c7; --bad:#b91c1c; --badbg:#fee2e2; }
+  @media (prefers-color-scheme: dark) {
+    svg { --fg:#fafafa; --mut:#a3a3a3; --line:#737373; --box:#262626; --acc:#fbbf24; --accbg:#422006; --bad:#fca5a5; --badbg:#450a0a; }
+  }
+  text { font-family: Geist, system-ui, -apple-system, "Segoe UI", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", sans-serif; fill: var(--fg); }
+  .t { font-size: 15px; font-weight: 600; }
+  .s { font-size: 12.5px; fill: var(--mut); }
+  .h { font-size: 13px; font-weight: 600; fill: var(--mut); }
+  .n { font-size: 15px; font-weight: 600; }
+  .na { font-size: 15px; font-weight: 700; fill: var(--acc); }
+  .bx { fill: var(--box); }
+  .ba { fill: var(--accbg); stroke: var(--acc); stroke-width: 1.5; }
+  .bb { fill: var(--badbg); stroke: var(--bad); stroke-width: 1.5; }
+  .ln { stroke: var(--line); stroke-width: 1.5; fill: none; }
+  .la { stroke: var(--acc); stroke-width: 2; fill: none; }
+  .lb { stroke: var(--bad); stroke-width: 2; fill: none; }
+  .ah { fill: var(--line); } .aha { fill: var(--acc); } .ahb { fill: var(--bad); }
+  .bar0 { fill: var(--line); opacity: .45; } .bar1 { fill: var(--acc); }
+</style>
+<rect class="bx" x="10" y="30" width="160" height="70" rx="8"/>
+<text class="t" x="90.0" y="53.0" text-anchor="middle">ファイルを入れる</text>
+<text class="s" x="90.0" y="72.0" text-anchor="middle">まとめてドラッグ</text>
+<text class="s" x="90.0" y="89.0" text-anchor="middle">フォルダごとでも</text>
+<line class="ln" x1="170" y1="65" x2="185.0" y2="65.0"/><polygon class="ah" points="194,65 185.0,69.5 185.0,60.5"/>
+<rect class="bx" x="194" y="30" width="170" height="70" rx="8"/>
+<text class="t" x="279.0" y="53.0" text-anchor="middle">種類ごとに振り分け</text>
+<text class="s" x="279.0" y="72.0" text-anchor="middle">拡張子ごとの</text>
+<text class="s" x="279.0" y="89.0" text-anchor="middle">プリンターの決まり</text>
+<line class="ln" x1="364" y1="65" x2="379.0" y2="65.0"/><polygon class="ah" points="388,65 379.0,69.5 379.0,60.5"/>
+<rect class="ba" x="388" y="30" width="362" height="70" rx="8"/>
+<text class="t" x="569.0" y="53.0" text-anchor="middle">刷る前に確かめる</text>
+<text class="s" x="569.0" y="72.0" text-anchor="middle">プリンターがその用紙に対応しているか</text>
+<text class="s" x="569.0" y="89.0" text-anchor="middle">ファイルの用紙が選んだ用紙と同じか</text>
+<line class="ln" x1="569" y1="100" x2="209.0" y2="131.2"/><polygon class="ah" points="200,132 208.6,126.7 209.4,135.7"/>
+<line class="ln" x1="569" y1="100" x2="569.0" y2="123.0"/><polygon class="ah" points="569,132 564.5,123.0 573.5,123.0"/>
+<rect class="bx" x="10" y="132" width="370" height="86" rx="8"/>
+<text class="t" x="195.0" y="154.5" text-anchor="middle">PDF</text>
+<text class="s" x="195.0" y="173.5" text-anchor="middle">別のプロセスで刷る（落ちてもアプリは残る）</text>
+<text class="s" x="195.0" y="190.5" text-anchor="middle">10ページずつ分けて送る・1回5分で打ち切り</text>
+<text class="s" x="195.0" y="207.5" text-anchor="middle">拡大縮小・自動回転・中央寄せ</text>
+<rect class="bx" x="390" y="132" width="360" height="86" rx="8"/>
+<text class="t" x="570.0" y="154.5" text-anchor="middle">Excel・Word・PowerPoint</text>
+<text class="s" x="570.0" y="173.5" text-anchor="middle">Office を裏で動かして刷る</text>
+<text class="s" x="570.0" y="190.5" text-anchor="middle">Excel は使っている範囲の縦横を見て</text>
+<text class="s" x="570.0" y="207.5" text-anchor="middle">用紙の向きを決める（横が1.05倍超で横）</text>
+<line class="ln" x1="195" y1="218" x2="371.1" y2="248.5"/><polygon class="ah" points="380,250 370.4,252.9 371.9,244.0"/>
+<line class="ln" x1="570" y1="218" x2="388.9" y2="248.5"/><polygon class="ah" points="380,250 388.1,244.1 389.6,252.9"/>
+<rect class="ba" x="200" y="250" width="360" height="64" rx="8"/>
+<text class="t" x="380.0" y="278.5" text-anchor="middle">1件ずつ結果を出す</text>
+<text class="s" x="380.0" y="297.5" text-anchor="middle">失敗した分だけ刷り直せる（Ctrl+R）</text>
+</svg>

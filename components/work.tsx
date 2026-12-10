@@ -18,6 +18,15 @@ export type Block = {
   diagram?: boolean;
 };
 
+export type Spec = {
+  title: string;
+  lead?: string;
+  /** 横に長い図 */
+  diagram?: string;
+  alt?: string;
+  items?: string[];
+};
+
 export type Work = {
   slug: string;
   tag: string;
@@ -40,6 +49,8 @@ export type Work = {
   loopPoster?: string;
   stats: Stat[];
   blocks: Block[];
+  /** 仕様のくわしい所。畳まずに見せる */
+  sections?: Spec[];
   links?: { label: string; href: string }[];
 };
 
@@ -223,6 +234,24 @@ export function WorkPage({ work, Detail }: { work: Work; Detail?: React.Componen
           </div>
         </Section>
       )}
+
+      {work.sections?.map((sec) => (
+        <Section key={sec.title} title={sec.title} lead={sec.lead}>
+          <div className="space-y-5">
+            {sec.diagram && <Wide src={sec.diagram} alt={sec.alt ?? sec.title} />}
+            {sec.items && (
+              <ul className="space-y-2.5 text-[15px] leading-relaxed">
+                {sec.items.map((it) => (
+                  <li key={it} className="flex gap-3">
+                    <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
+                    <span>{it}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </Section>
+      ))}
 
       {work.links && (
         <div className="mt-8 flex flex-wrap gap-2">
