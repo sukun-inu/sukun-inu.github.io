@@ -1,6 +1,6 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Navbar, Footer } from '@/components/site';
+import { Navbar, Footer, PrintPrep } from '@/components/site';
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 
@@ -27,6 +27,7 @@ export default function RootLayout({
   return (
     <html lang="ja" className={cn("font-sans", geist.variable)}>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
+        <PrintPrep />
         <Navbar />
         <main>{children}</main>
         <Footer />

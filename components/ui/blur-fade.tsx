@@ -85,6 +85,7 @@ export function BlurFade({
           ...(shouldTransitionFilter ? { filter: { duration } } : {}),
         }}
         className={className}
+        data-blur-fade=""
         {...props}
       >
         {children}

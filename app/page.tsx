@@ -48,20 +48,26 @@ export default function Home() {
   const [featured, ...rest] = works;
   return (
     <div className="mx-auto max-w-3xl px-5">
-      <section className="relative pb-14 pt-20 sm:pt-28">
-        <DotPattern className="-z-10 text-neutral-400/50 [mask-image:radial-gradient(420px_circle_at_20%_40%,white,transparent)] dark:text-neutral-600/60" />
+      <section className="relative pb-14 pt-16 sm:pt-24">
+        <DotPattern className="-z-10 print:hidden text-neutral-400/50 [mask-image:radial-gradient(420px_circle_at_20%_40%,white,transparent)] dark:text-neutral-600/60" />
         <BlurFade>
-          <div className="inline-flex rounded-full border bg-background/70 px-3 py-1 text-sm backdrop-blur">
-            <AnimatedShinyText className="mx-0">VRChat・自宅サーバー・業務ツール</AnimatedShinyText>
+          <div className="flex items-center gap-3">
+            <img src="/avatar.jpg" alt="D01Yのアイコン" className="size-12 rounded-full border" />
+            <div className="leading-tight">
+              <div className="font-semibold">D01Y</div>
+              <AnimatedShinyText className="mx-0 text-sm">VRChat・自宅サーバー・業務ツール</AnimatedShinyText>
+            </div>
           </div>
         </BlurFade>
         <BlurFade delay={0.08}>
-          <h1 className="mt-5 text-5xl font-semibold tracking-tighter sm:text-7xl">D01Y</h1>
+          <h1 className="mt-8 text-3xl font-semibold leading-snug tracking-tight sm:text-4xl">
+            作って、動かして、
+            <br />
+            直してきました。
+          </h1>
         </BlurFade>
         <BlurFade delay={0.16}>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            作って、動かして、直してきました。
-            <br />
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
             人が入っても重くならない・壊れない状態まで仕上げるのが得意です。
           </p>
         </BlurFade>
@@ -83,7 +89,9 @@ export default function Home() {
                   中を見る <ArrowRight className="size-4" />
                 </span>
               </div>
-              <BorderBeam size={120} duration={9} colorFrom="#fbbf24" colorTo="#f97316" />
+              <span className="print:hidden">
+                <BorderBeam size={120} duration={9} colorFrom="#fbbf24" colorTo="#f97316" />
+              </span>
             </MagicCard>
           </Link>
         </BlurFade>
