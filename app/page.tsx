@@ -28,6 +28,18 @@ const WORLD: Work[] = [
     wide: true
   },
   {
+    href: '/n/bar-world#look',
+    img: '/bar/counter.jpg',
+    alt: 'カウンター。暗い店内に、棚板の裏の間接照明とレールのスポットだけが光る',
+    tag: '見た目のディレクション',
+    title: '雰囲気を決めて、見た目を作り込む',
+    problem:
+      '配布アセットのままだと、光が全体に回ってのっぺりし、床も柱も同じ茶色で、グラスや泡はチープに見えた。',
+    result:
+      '「暗い地に、見せたい所だけ光」と方向を決めて照明を組み直し、床・壁・ガラス・液体・飾りまで、案を撮り比べて選んだ。',
+    wide: true
+  },
+  {
     href: '/n/bar-world',
     img: '/bar/lounge.jpg',
     alt: '同じワールドの2階。ソファとガラスの机、電線に吊るした飾り',
@@ -38,8 +50,8 @@ const WORLD: Work[] = [
   },
   {
     href: '/n/bar-world',
-    img: '/bar/counter.jpg',
-    alt: '同じワールドのカウンター。瓶やグラスは注ぐ・飲むの仕掛けつき',
+    img: '/bar/shelf.jpg',
+    alt: '作業台の後ろの棚。瓶やグラスは注ぐ・飲むの仕掛けつき',
     tag: '不具合の調査',
     title: '配布の仕掛けが思ったとおりに動かない',
     problem: '別々の作者の仕掛けを組み合わせると、人が多いときにおかしくなる。',
@@ -53,7 +65,8 @@ const WORLD: Work[] = [
     title: 'ワールドの中で、自分の映像を流したい',
     problem: 'イベントの配信を、PCの人にもQuestの人にも同じように見せたい。',
     result: 'OBSの映像をVRChatで再生できる形に直す配信サーバーを作成。',
-    diagram: true
+    diagram: true,
+    wide: true
   }
 ];
 
@@ -100,10 +113,10 @@ const OTHER: Work[] = [
 ];
 
 const SERVICES = [
-  { title: 'どこが重いかの計測と軽量化', body: '描画・通信・容量を測り、どこを直せば効くかから始めます。' },
+  { title: '見た目の方向づけ', body: '照明・床や壁・ガラスや液体の質感を、雰囲気に合わせて決めて作り込みます。' },
+  { title: 'どこが重いかの計測と軽量化', body: '描画・通信・容量を測り、送りすぎている同期も含めて、効く所から直します。' },
   { title: 'Quest対応', body: '容量の上限と使えない描き方に合わせて、Quest版を用意します。' },
   { title: '仕掛けの不具合の調査と修正', body: '配布の仕掛けが人が多いときや後から入った人で崩れる原因を探します。' },
-  { title: '人が多いときの同期の見直し', body: '送りすぎている同期を、変わったときだけ送る形に直します。' },
   { title: 'ワールドで流す配信サーバー', body: 'PCとQuestで同時に見られる、自前の配信の仕組みを用意します。' },
   { title: 'サーバーとネットワーク', body: 'Linux・Docker・k3s・Proxmox・VPN・Cloudflare Tunnel の構築と運用。' }
 ];
@@ -125,7 +138,7 @@ function WorkCard({ w }: { w: Work }) {
           className={
             w.diagram
               ? 'max-h-full w-auto'
-              : 'h-full w-full object-cover object-left-top transition-transform duration-300 group-hover:scale-[1.02]'
+              : 'h-full w-full object-cover object-[50%_65%] transition-transform duration-300 group-hover:scale-[1.02]'
           }
         />
       </figure>
@@ -166,11 +179,11 @@ export default function Home() {
       <section className="py-16 text-center sm:py-24">
         <h1 className="text-5xl font-bold tracking-tight sm:text-6xl">D01Y</h1>
         <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed">
-          VRChatのワールドを、人が入っても重くならない・壊れない状態に仕上げます。
+          VRChatのワールドを、決めた雰囲気どおりの見た目で、人が入っても重くならない状態に仕上げます。
         </p>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-base-content/70">
-          配布アセットで組んだワールドは、人が増えると重くなり、同期が遅れ、Questでは崩れがちです。
-          原因を測り、直し、直ったことを数字で確かめるところまでやります。
+          配布アセットを並べただけのワールドは、見た目がのっぺりし、人が増えると重くなり、Questでは崩れがちです。
+          照明や質感の方向を決めて作り込み、重さは測って直し、直ったことを数字で確かめます。
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="#works" className="btn btn-primary">
