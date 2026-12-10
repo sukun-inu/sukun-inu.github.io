@@ -1,0 +1,40 @@
+# D01Y
+
+<br />
+
+すでにある物を、測って、直して、ちゃんと動く形にします。
+
+配布アセットで組んだVRChatワールドの改造と軽量化、古いPCで動かす本番サーバー、小さな会社のネットワークやNASの整備、毎日の作業を短くする業務ツール。やったことは数字で残しています。
+
+## 実績
+
+- [配布アセットで組んだVRChatのバーを、32人入る前提で作り直す](/n/bar-world)
+- [古いPC 3台で、1台止まっても続く本番環境を組む](/n/infra)
+- [毎日50分の印刷作業を5分にする（RakuPrints）](/n/rakuprints)
+- NASの外からの入口を、ポート開放からVPN（Tailscale）へ切り替え。2026年2月、法人からの有償の仕事（社名は非公開）
+
+## ツール
+
+- [OpenSiteSurvey](https://github.com/sukun-inu/OpenSiteSurvey)：建物の中でWi-Fiが弱い場所を測り、間取り図の上に色で塗る
+- [VRC-Streaming](https://github.com/sukun-inu/VRC-Streaming)：VRChatの中で自分の映像を流す自前の配信サーバー。PCとQuestで同時に見られる
+- [DEB64-AutoUpdate-Discord-Webhook](https://github.com/sukun-inu/DEB64-AutoUpdate-Discord-Webhook)：Linuxサーバーを自動で更新し、結果をDiscordに知らせる
+
+## 進め方
+
+プログラムは、AI（Claude）に指示を出して書いています。自分でやるのは、何を作るか決めること、動かして測ること、テストで確かめること、合わなければ戻すと決めることです。
+
+一から設計するより、いまある機器やアセットを調べて、足りない所を埋める仕事が得意です。
+
+## 頼めること
+
+- 社内ネットワークの整理（VLAN分け、アドレスの割り当て、VPN）
+- NAS・サーバーの設置と、外から安全に使うための設定
+- Linux、Docker、k3s、nginx、Proxmoxの構築と運用
+- ポートを開けずに外へ公開する構成（Cloudflare Tunnel）
+- サーバーの構成をコードで持つ（Terraform、Ansible）
+- 毎日の手作業を短くする小さなツール
+- VRChatワールドの軽量化、Quest対応、仕掛けの不具合の調査
+
+## 連絡先
+
+- [github.com/sukun-inu](https://github.com/sukun-inu)

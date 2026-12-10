@@ -1,0 +1,38 @@
+export const metadata = {
+  title: '毎日50分の印刷作業を5分にする（RakuPrints）',
+  alternates: {
+    canonical: '/n/rakuprints/',
+  },
+};
+
+# 毎日50分の印刷作業を5分にする（RakuPrints）
+
+<br />
+
+Windows用の一括印刷ツールです。勤めていた自動車整備の店で、毎日の印刷の作業に約50分かかっていました。ファイルをまとめて入れて「印刷開始」を押すだけにして、約5分にしました。店で実際に使われました。
+
+![RakuPrintsの画面。左に印刷するファイルの一覧、右にプリンターの設定](/rakuprints/main.png)
+
+上の列のボタン。追加して、印刷開始を押すだけです。
+
+![ファイル追加、フォルダー追加、プレビュー、印刷開始、選択印刷、失敗だけ再印刷のボタン](/rakuprints/toolbar.png)
+
+右側の設定。プリンター、部数、両面、PDFの縮小のしかたを決めておけます。
+
+![プリンター設定の欄。部数、両面印刷、用紙サイズ、PDFの縮小率、自動回転など](/rakuprints/settings.png)
+
+## できること
+
+- ファイルやフォルダーをまとめて追加し、並べた順に印刷する
+- 失敗した分だけをもう一度印刷する
+- ファイルの種類（PDF、Word、Excel、PowerPoint）ごとに、使うプリンターを決めておく
+- PDFが用紙からはみ出すときだけ自動で縮小し、向きも自動で合わせる
+- Excelは印刷するシートと向きを選べる
+- 余白のテスト印刷と、見切れそうなときの警告
+
+## 作り
+
+- Python
+- コード：[github.com/sukun-inu/RakuPrints](https://github.com/sukun-inu/RakuPrints)
+
+[トップへ戻る](/)
