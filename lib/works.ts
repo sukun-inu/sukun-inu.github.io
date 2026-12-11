@@ -112,7 +112,7 @@ export const design: Work = {
   gallery: [
     { src: '/design/hud.jpg', alt: '赤い起動画面風のグラフィック', caption: 'D01Yの起動画面をイメージしたグラフィック。', wide: true },
     { src: '/design/graffiti.jpg', alt: '銀色のグラフィティ風の文字ロゴ', caption: 'グラフィティ風の文字ロゴ。' },
-    { src: '/design/loop-slide.jpg', alt: 'チェッカーフラッグのロゴと、ドリフトする2台の車の線画', caption: 'チーム「SC LOOP SLIDE」のロゴと、車の線画。' },
+    { src: '/design/loop-slide.jpg', alt: 'チェッカーフラッグのロゴと、ドリフトする2台の車の線画', caption: '名古屋の車のチーム（グリップとドリフトの混合）から、チームのシンボルを作ってほしいと依頼を受けて作った物（有償）。' },
     { src: '/design/music-club.jpg', alt: '「演奏と作曲わからんけど…やりたいな部!!」のロゴと音符', caption: 'VRChatの音楽グループ「演奏と作曲わからんけど…やりたいな部!!」のロゴ。', wide: true },
     { src: '/design/break.jpg', alt: '「ご飯休憩中…」の画面', caption: '配信の休憩中に出す画面。', wide: true },
     { src: '/design/coco.jpg', alt: '「CoCo Roleplay GANG」のロゴ', caption: 'ロールプレイのグループ「CoCo Roleplay GANG」のロゴ。' },
