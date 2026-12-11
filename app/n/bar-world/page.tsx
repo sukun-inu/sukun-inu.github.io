@@ -63,6 +63,20 @@ export default function Page() {
         lead="VRChatの動画の音には、標準の方法では響きが付きにくいため、音をいったん取り込み、聞く人の位置ごとに計算して鳴らし直しています。"
       >
         <Wide src="/diagrams/bar-sound.svg" alt="店内の音響の仕組み" />
+        <figure className="mt-6">
+          <video
+            className="w-full rounded-lg border bg-black print:hidden"
+            src="/bar/sound.mp4"
+            poster="/bar/sound-poster.jpg"
+            controls
+            playsInline
+            preload="none"
+          />
+          <img className="hidden w-full rounded-lg border print:block" src="/bar/sound-poster.jpg" alt="店内を歩いた録画の1場面" />
+          <figcaption className="mt-2 text-sm text-muted-foreground">
+            店内を歩いた録画（音あり・約1分）。カウンターからフロア、奥の部屋まで、立つ場所によって音の大きさと聞こえ方が変わります。
+          </figcaption>
+        </figure>
       </Section>
 
       <Section title="見た目" lead="「光は見えている器具からだけ出す」と決めて、店全体を照らす光をやめました。安っぽく見えたり浮いて見えたりした所は、写真を撮っては作り直しました。">
