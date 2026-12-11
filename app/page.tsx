@@ -11,7 +11,7 @@ import { AnimatedShinyText } from '@/components/ui/animated-shiny-text';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { bar, dc3, design, infra, minecraft, rakuprints, nas } from '@/lib/works';
+import { bar, lattice, dc3, design, infra, minecraft, rakuprints, nas } from '@/lib/works';
 
 
 // カーソルを追う光は、バーの器具の明かりと同じ琥珀色
@@ -38,7 +38,7 @@ function Thumb({ w, tall = false }: { w: Work; tall?: boolean }) {
 
 
 const GROUPS: { title: string; lead: string; featured?: Work; works: Work[] }[] = [
-  { title: 'VRChatで作る', lead: 'ワールド・映像・ロゴまで、見える物を作ります。', featured: bar, works: [dc3, design] },
+  { title: 'VRChatで作る', lead: 'ワールド・映像・ロゴまで、見える物を作ります。', featured: bar, works: [lattice, dc3, design] },
   { title: '動かし続ける', lead: '人が使う物を、止まらないように支えます。', works: [infra, minecraft] },
   { title: '現場を楽にする', lead: '困りごとを見つけて、仕組みで片付けます。', works: [rakuprints, nas] }
 ];

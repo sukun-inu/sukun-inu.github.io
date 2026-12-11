@@ -49,6 +49,8 @@ export type Work = {
   /** 動画の、音なしで流しておく短いループ */
   loop?: string;
   loopPoster?: string;
+  /** YouTube の動画ID。あれば大きい写真の代わりに埋め込む */
+  youtube?: string;
   stats: Stat[];
   blocks: Block[];
   /** 実際の画面や写真 */
@@ -188,7 +190,21 @@ export function WorkPage({ work, Detail }: { work: Work; Detail?: React.Componen
 
       <BlurFade delay={0.1}>
         <div className="mt-8 overflow-x-auto rounded-xl border">
-          {work.video && work.loop ? (
+          {work.youtube ? (
+            <>
+              <div className="aspect-video w-full print:hidden">
+                <iframe
+                  className="h-full w-full"
+                  src={`https://www.youtube-nocookie.com/embed/${work.youtube}`}
+                  title={work.alt}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+              <img src={work.img} alt={work.alt} className="hidden w-full print:block" />
+            </>
+          ) : work.video && work.loop ? (
             <VideoPreview loop={work.loop} full={work.video} poster={work.loopPoster ?? work.img} label={work.title} />
           ) : work.video ? (
             <video src={work.video} poster={work.img} controls playsInline preload="none" className="w-full bg-black" />

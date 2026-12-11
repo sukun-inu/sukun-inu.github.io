@@ -75,6 +75,51 @@ export const bar: Work = {
   ]
 };
 
+export const lattice: Work = {
+  slug: 'lattice',
+  tag: 'アバター用ギミック（販売中）',
+  title: '投げた場所がステージになる、アバター用ギミック「LATTICE」',
+  why: '手のひらからコアを投げると、着いた場所に光の壁の部屋が広がるアバター用のギミックです。どのワールドでも、音楽に合わせて演出が動きます。BOOTHと、海外向けのJinxxyで販売しています（VRChatのPC版向け）。',
+  pull: '見るだけでなく、中に入って触れる。音に合わせて動く演出を、アバターに持たせました。',
+  img: '/lattice/cover.jpg',
+  alt: 'LATTICEの紹介動画',
+  youtube: 'Khn33Cl4l3c',
+  stats: [
+    { value: '2026年11月', label: '公開' },
+    { value: '2,500円', label: '価格（体験版あり）' },
+    { value: '12種類', label: '重ねられる演出' },
+    { value: 'Unity・PCアプリ', label: '作り' }
+  ],
+  blocks: [
+    { title: '投げて置く', body: 'コアを投げるか、弓のように引いて飛ばし、着いた所に部屋を出す。広さは1.2〜12mの間で変えられる。' },
+    { title: '音に合わせて動く', body: 'AudioLinkのあるワールドではそれを使い、無いワールドでは付属のPCアプリが音からテンポを取って合わせる。' },
+    { title: '手のひらで切り替える', body: 'メニューを開かずに、左手のひらに出るリングで演出を切り替えられる。' },
+    { title: 'イベントでも使える', body: '付属のPCアプリ「LATTICE Link」はMIDIコントローラーに対応していて、VJのように手元の機材で操作できる。' }
+  ],
+  gallery: [
+    { src: '/lattice/palm.jpg', alt: '左手のひらに出る、切り替え用のリング', caption: '左手のひらを見ると、切り替えのリングが開く。' },
+    { src: '/lattice/link.jpg', alt: 'PCアプリ LATTICE Link の画面', caption: '付属のPCアプリ。テンポを取り、MIDIコントローラーでも操作できる。' },
+    { src: '/lattice/spec.jpg', alt: '導入方法と動作環境の一覧', caption: '入れ方と動作環境。Modular Avatarで置いてアップロードするだけ。', wide: true }
+  ],
+  sections: [
+    {
+      title: '動作環境と負荷',
+      items: [
+        'Unity 2022.3、VRChat SDK Avatars 3.x、Modular Avatar 1.18以降。Humanoidのアバター向け',
+        'PC版のみ（Quest・Androidでは表示されない）。付属アプリはWindows 10・11',
+        '同期パラメータは約134bit、ポリゴンは約11,429増える',
+        '無料の体験版「LATTICE Lite」も用意'
+      ]
+    }
+  ],
+  links: [
+    { label: 'BOOTH で見る', href: 'https://sycs.booth.pm/items/9170631' },
+    { label: 'Jinxxy で見る', href: 'https://jinxxy.com/SYCS/IhHxt' },
+    { label: '体験版（LATTICE Lite）', href: 'https://sycs.booth.pm/items/9172354' },
+    { label: 'YouTube で見る', href: 'https://www.youtube.com/watch?v=Khn33Cl4l3c' }
+  ]
+};
+
 export const dc3: Work = {
   slug: 'dc3',
   tag: '映像（チーム）',
@@ -336,4 +381,4 @@ export const nas: Work = {
 };
 
 /** トップに並べる順 */
-export const works = [bar, dc3, design, infra, minecraft, rakuprints, nas];
+export const works = [bar, lattice, dc3, design, infra, minecraft, rakuprints, nas];

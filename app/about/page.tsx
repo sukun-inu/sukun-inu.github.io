@@ -22,6 +22,11 @@ const CAN = [
     items: ['配布アセットを使った作り込みと改造', '見た目の方向決め（光・素材・小物）', '光の焼き込み、店内の音響', '軽量化、Quest版の自動作成', 'テストの設計と自動の点検', 'スタッフ向けマニュアル']
   },
   {
+    title: 'アバター用ギミック',
+    href: '/n/lattice',
+    items: ['投げた場所に出る、光の壁の部屋', '音楽に合わせて動く12種類の演出', '手のひらで切り替える操作', 'MIDI対応のPCアプリを同梱', 'BOOTHとJinxxyで販売中']
+  },
+  {
     title: 'サーバーとネットワーク',
     href: '/n/infra',
     items: ['古いPCを集めた3台構成の基盤', '止めて確かめる、戻せるか試す', '家に入口を開けない公開', 'VPNへの切り替え（法人・有償）', '攻撃や荒らしを段ごとに止める設計', '毎朝の自動更新と通知']
@@ -53,6 +58,7 @@ const HISTORY: { when: string; what: string; href?: string }[] = [
   { when: '2025年10月〜2026年4月', what: '自動車整備の店でアルバイト。毎日50分の印刷作業を5分にするツールを作り、店で使ってもらう', href: '/n/rakuprints' },
   { when: '2026年2月', what: '法人の社内NASを、開けたままの入口からVPNへ切り替え（有償）', href: '/n/nas-vpn' },
   { when: '2026年10月〜12月', what: 'VRChatのバーのワールドを担当。約2か月・約150時間で作り込み、開店日は最大22人', href: '/n/bar-world' },
+  { when: '2026年11月', what: 'アバター用ギミック「LATTICE」をBOOTHとJinxxyで販売開始', href: '/n/lattice' },
   { when: '2026年12月', what: '声だけで遊ぶMinecraftサーバーを組む（最大40人）', href: '/n/minecraft' },
   { when: '今も', what: '自作のDiscord Botを、自宅の3台で動かし続けている', href: '/n/infra' }
 ];
