@@ -34,13 +34,13 @@ const CAN = [
   {
     title: '映像',
     href: '/n/dc3',
-    items: ['チームの告知映像の演出と仕上げ', 'ディレクションを受けて形にする']
+    items: ['チームの告知映像の演出と仕上げ', 'ディレクションを受けて形にする', 'ロゴ・サムネイル・ポスターのデザイン']
   }
 ];
 
 const TOOLS: { group: string; items: string[] }[] = [
   { group: 'VRChat・3D', items: ['Unity', 'VRChat SDK', 'Blender（少し）', 'Cinema 4D（少し）'] },
-  { group: '映像', items: ['AviUtl'] },
+  { group: 'デザイン・映像', items: ['Illustrator', 'Photoshop', 'After Effects', 'AviUtl'] },
   { group: 'サーバー', items: ['Linux', 'Proxmox', 'Docker', 'k3s', 'Ansible', 'Terraform', 'Netdata'] },
   { group: 'ネットワーク', items: ['Cloudflare Tunnel', 'Tailscale', 'TCPShield', 'nftables', 'UniFi'] },
   { group: 'ツール作り', items: ['Python', 'PySide6', 'GitHub Actions'] },

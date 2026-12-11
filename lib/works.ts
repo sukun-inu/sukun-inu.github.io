@@ -79,7 +79,7 @@ export const dc3: Work = {
   slug: 'dc3',
   tag: '映像（チーム）',
   title: '改変支援チーム「DC3」の、告知映像',
-  why: 'VRChatの改変（UnityやBlenderでの作業）を手伝うチーム「DC3」のメンバーとして、映像を担当しました。ディレクションは別のメンバーが決め、それをもとに演出や細かい表現を考えて、AviUtlで仕上げました。当時は「Kawasaki Ryo」の名義で参加していました。',
+  why: 'VRChatの改変（UnityやBlenderでの作業）を手伝うチーム「DC3」のメンバーとして、映像を担当しました。ディレクションは別のメンバーが決め、それをもとに演出や細かい表現を考えて、AviUtlで仕上げました（一部の揺れの動きは After Effects の wiggle を使用）。当時は「Kawasaki Ryo」の名義で参加していました。',
   img: '/dc3/frame.jpg',
   video: '/dc3/dc3.mp4',
   loop: '/dc3/loop.mp4',
@@ -89,7 +89,7 @@ export const dc3: Work = {
     { value: '2024年12月', label: '公開' },
     { value: '約2分20秒', label: '長さ' },
     { value: '1.1万回', label: '告知の投稿の表示' },
-    { value: 'AviUtl', label: '作り' }
+    { value: 'AviUtl・AE', label: '作り' }
   ],
   blocks: [
     { title: '方向を受け取り、見せ方を詰める', body: 'ディレクションをもとに、光や字幕の出し方などの演出と、細かい所の調整を担当した。' },
