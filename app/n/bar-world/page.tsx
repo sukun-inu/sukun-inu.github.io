@@ -75,6 +75,8 @@ export default function Page() {
           <img className="hidden w-full rounded-lg border print:block" src="/bar/sound-poster.jpg" alt="店内を歩いた録画の1場面" />
           <figcaption className="mt-2 text-sm text-muted-foreground">
             店内を歩いた録画（音あり・約1分）。カウンターからフロア、奥の部屋まで、立つ場所によって音の大きさと聞こえ方が変わります。
+            <br />
+            曲：Diamond Eyes - Burn [NCS Release]（Music provided by NoCopyrightSounds）
           </figcaption>
         </figure>
       </Section>
