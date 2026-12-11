@@ -25,7 +25,7 @@ export default function Page() {
         </div>
       </BlurFade>
 
-      <blockquote className="mt-12 border-l-2 border-amber-500 pl-5 text-lg font-semibold leading-relaxed sm:text-xl">
+      <blockquote className="mt-12 border-l-2 border-foreground pl-5 text-lg font-semibold leading-relaxed sm:text-xl">
         {bar.pull}
       </blockquote>
       <div className="mt-6 space-y-4 leading-loose">

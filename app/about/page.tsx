@@ -77,7 +77,7 @@ export default function Page() {
         <h2 className="text-xl font-semibold tracking-tight">できること</h2>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {CAN.map((c) => (
-            <Link key={c.title} href={c.href} className="group rounded-xl border p-5 transition-colors hover:border-amber-500/60">
+            <Link key={c.title} href={c.href} className="group rounded-xl border p-5 transition-colors hover:border-foreground/40">
               <div className="flex items-center justify-between">
                 <h3 className="font-semibold">{c.title}</h3>
                 <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
@@ -85,7 +85,7 @@ export default function Page() {
               <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-muted-foreground">
                 {c.items.map((it) => (
                   <li key={it} className="flex gap-2">
-                    <span className="mt-[0.55em] size-1 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
+                    <span className="mt-[0.55em] size-1 shrink-0 rounded-full bg-foreground" aria-hidden="true" />
                     {it}
                   </li>
                 ))}
@@ -118,11 +118,11 @@ export default function Page() {
         <ol className="relative mt-6 space-y-6 border-l pl-6">
           {HISTORY.map((h) => (
             <li key={h.when + h.what} className="relative">
-              <span className="absolute -left-[29px] top-1.5 size-2.5 rounded-full border-2 border-background bg-amber-500" aria-hidden="true" />
+              <span className="absolute -left-[29px] top-1.5 size-2.5 rounded-full border-2 border-background bg-foreground" aria-hidden="true" />
               <div className="text-sm text-muted-foreground">{h.when}</div>
               <div className="mt-0.5 leading-relaxed">
                 {h.href ? (
-                  <Link href={h.href} className="underline decoration-border underline-offset-4 hover:decoration-amber-500">
+                  <Link href={h.href} className="underline decoration-border underline-offset-4 hover:decoration-foreground">
                     {h.what}
                   </Link>
                 ) : (
@@ -137,9 +137,9 @@ export default function Page() {
       <section className="mt-12">
         <h2 className="text-xl font-semibold tracking-tight">AIとの作り方</h2>
         <ul className="mt-4 space-y-2.5 leading-relaxed">
-          <li className="flex gap-3"><span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />プログラムはAI（Claude）に指示して書いています。何を作るか決めること、動かして測ること、テストで確かめること、合わなければ戻すと決めることは自分でやります。</li>
-          <li className="flex gap-3"><span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />設計もAIに相談しますが、出てきた案をそのまま使わず、なぜその方法を選ぶのか根拠を確かめてから進めます。</li>
-          <li className="flex gap-3"><span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />ブランチやリリースの版をまとめるmergeは、AIに任せません。進め方がそろわないまま混ぜると、設計から作り直すことになりかねないためです。</li>
+          <li className="flex gap-3"><span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-foreground" aria-hidden="true" />プログラムはAI（Claude）に指示して書いています。何を作るか決めること、動かして測ること、テストで確かめること、合わなければ戻すと決めることは自分でやります。</li>
+          <li className="flex gap-3"><span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-foreground" aria-hidden="true" />設計もAIに相談しますが、出てきた案をそのまま使わず、なぜその方法を選ぶのか根拠を確かめてから進めます。</li>
+          <li className="flex gap-3"><span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-foreground" aria-hidden="true" />ブランチやリリースの版をまとめるmergeは、AIに任せません。進め方がそろわないまま混ぜると、設計から作り直すことになりかねないためです。</li>
         </ul>
       </section>
 

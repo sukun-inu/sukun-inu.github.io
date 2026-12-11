@@ -63,7 +63,7 @@ export type Work = {
 export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <ScrollProgress className="top-0 h-0.5 print:hidden bg-linear-to-r from-amber-400 via-amber-500 to-orange-500" />
+      <ScrollProgress className="top-0 h-0.5 print:hidden bg-foreground" />
       <div className="mx-auto max-w-3xl px-5 pt-10">
         <Link href="/" className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), '-ml-2.5 mb-6 text-muted-foreground print:hidden')}>
           <ArrowLeft />
@@ -257,7 +257,7 @@ export function WorkPage({ work, Detail }: { work: Work; Detail?: React.Componen
               <ul className="space-y-2.5 text-[15px] leading-relaxed">
                 {sec.items.map((it) => (
                   <li key={it} className="flex gap-3">
-                    <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
+                    <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-foreground" aria-hidden="true" />
                     <span>{it}</span>
                   </li>
                 ))}

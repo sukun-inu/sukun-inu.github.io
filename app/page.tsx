@@ -15,7 +15,7 @@ import { bar, dc3, design, infra, minecraft, rakuprints, nas } from '@/lib/works
 
 
 // カーソルを追う光は、バーの器具の明かりと同じ琥珀色
-const GLOW = { gradientFrom: '#fbbf24', gradientTo: '#f97316', gradientColor: '#f59e0b', gradientOpacity: 0.12 };
+const GLOW = { gradientFrom: '#a3a3a3', gradientTo: '#404040', gradientColor: '#737373', gradientOpacity: 0.08 };
 
 function Thumb({ w, tall = false }: { w: Work; tall?: boolean }) {
   if (w.loop) {
@@ -61,7 +61,7 @@ function Featured({ w }: { w: Work }) {
             </span>
           </div>
           <span className="print:hidden">
-            <BorderBeam size={120} duration={9} colorFrom="#fbbf24" colorTo="#f97316" />
+            <BorderBeam size={120} duration={9} colorFrom="#a3a3a3" colorTo="#525252" />
           </span>
         </MagicCard>
       </Link>
@@ -124,7 +124,7 @@ export default function Home() {
         {GROUPS.map((g, gi) => (
           <section key={g.title}>
             <BlurFade inView={gi > 0} delay={gi === 0 ? 0.24 : 0}>
-              <div className="mb-5 border-l-2 border-amber-500 pl-4">
+              <div className="mb-5 border-l-2 border-foreground pl-4">
                 <h2 className="text-2xl font-semibold tracking-tight">{g.title}</h2>
                 <p className="mt-1 text-muted-foreground">{g.lead}</p>
               </div>

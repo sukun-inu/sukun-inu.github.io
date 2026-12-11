@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 324" width="760" height="324" role="img" aria-label="RakuPrintsの印刷の流れ。ファイルを入れ、種類ごとに振り分け、用紙を確かめてから、PDFは別のプロセスで、OfficeはOfficeで刷る。失敗した分だけ刷り直せる">
 <title>RakuPrintsの印刷の流れ。ファイルを入れ、種類ごとに振り分け、用紙を確かめてから、PDFは別のプロセスで、OfficeはOfficeで刷る。失敗した分だけ刷り直せる</title>
 <style>
-  svg { --fg:#171717; --mut:#666666; --line:#a3a3a3; --box:#f5f5f5; --acc:#b45309; --accbg:#fef3c7; --bad:#b91c1c; --badbg:#fee2e2; }
+  svg { --fg:#171717; --mut:#666666; --line:#a3a3a3; --box:#f5f5f5; --acc:#0a0a0a; --accbg:#e5e5e5; --bad:#b91c1c; --badbg:#fee2e2; }
   @media (prefers-color-scheme: dark) {
-    svg { --fg:#fafafa; --mut:#a3a3a3; --line:#737373; --box:#262626; --acc:#fbbf24; --accbg:#422006; --bad:#fca5a5; --badbg:#450a0a; }
+    svg { --fg:#fafafa; --mut:#a3a3a3; --line:#737373; --box:#262626; --acc:#fafafa; --accbg:#404040; --bad:#fca5a5; --badbg:#450a0a; }
   }
   text { font-family: Geist, system-ui, -apple-system, "Segoe UI", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", sans-serif; fill: var(--fg); }
   .t { font-size: 15px; font-weight: 600; }
