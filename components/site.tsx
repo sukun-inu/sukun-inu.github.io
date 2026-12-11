@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { Home, IdCard, LayoutGrid, Wrench } from 'lucide-react';
+import { Home, IdCard, LayoutGrid } from 'lucide-react';
 import { Dock, DockIcon } from '@/components/ui/dock';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
@@ -13,8 +13,7 @@ export const X_URL = 'https://x.com/D01Ykm5h';
 const NAV = [
   { href: '/', label: 'トップ', icon: Home },
   { href: '/about/', label: 'まとめ', icon: IdCard },
-  { href: '/#works', label: '実績', icon: LayoutGrid },
-  { href: '/#services', label: '頼めること', icon: Wrench }
+  { href: '/#works', label: '実績', icon: LayoutGrid }
 ];
 
 /** 画面の下に浮かぶナビ（Magic UI の Dock） */

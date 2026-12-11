@@ -11,25 +11,8 @@ import { AnimatedShinyText } from '@/components/ui/animated-shiny-text';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { works } from '@/lib/works';
+import { bar, dc3, design, infra, minecraft, rakuprints, nas } from '@/lib/works';
 
-const SERVICES = [
-  {
-    title: 'VRChatワールドの作り込み',
-    body: '見た目の方向づけ、軽量化、Quest対応、仕掛けの不具合の調査。',
-    proof: '/n/bar-world'
-  },
-  {
-    title: 'サーバーとネットワーク',
-    body: 'Linux・Docker・k3s・Proxmox の構築と運用。ポートを開けない公開、VPN。',
-    proof: '/n/infra'
-  },
-  {
-    title: '毎日の作業を短くするツール',
-    body: '現場で繰り返している手作業を、ボタン1つにする小さなツール。',
-    proof: '/n/rakuprints'
-  }
-];
 
 // カーソルを追う光は、バーの器具の明かりと同じ琥珀色
 const GLOW = { gradientFrom: '#fbbf24', gradientTo: '#f97316', gradientColor: '#f59e0b', gradientOpacity: 0.12 };
@@ -53,8 +36,59 @@ function Thumb({ w, tall = false }: { w: Work; tall?: boolean }) {
   );
 }
 
+
+const GROUPS: { title: string; lead: string; featured?: Work; works: Work[] }[] = [
+  { title: 'VRChatで作る', lead: 'ワールド・映像・ロゴまで、見える物を作ります。', featured: bar, works: [dc3, design] },
+  { title: '動かし続ける', lead: '人が使う物を、止まらないように支えます。', works: [infra, minecraft] },
+  { title: '現場を楽にする', lead: '困りごとを見つけて、仕組みで片付けます。', works: [rakuprints, nas] }
+];
+
+function Featured({ w }: { w: Work }) {
+  return (
+    <BlurFade delay={0.3}>
+      <Link href={`/n/${w.slug}`} className="block rounded-2xl">
+        <MagicCard {...GLOW} className="relative rounded-2xl">
+          <Thumb w={w} tall />
+          <div className="p-6 sm:p-8">
+            <Badge variant="outline">{w.tag}</Badge>
+            <h3 className="mt-3 text-xl font-semibold leading-snug tracking-tight sm:text-2xl">{w.title}</h3>
+            {w.pull && <p className="mt-3 leading-relaxed text-muted-foreground">{w.pull}</p>}
+            <div className="mt-5">
+              <StatRow stats={w.stats} />
+            </div>
+            <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium">
+              中を見る <ArrowRight className="size-4" />
+            </span>
+          </div>
+          <span className="print:hidden">
+            <BorderBeam size={120} duration={9} colorFrom="#fbbf24" colorTo="#f97316" />
+          </span>
+        </MagicCard>
+      </Link>
+    </BlurFade>
+  );
+}
+
+function Card({ w, i }: { w: Work; i: number }) {
+  return (
+    <BlurFade inView delay={0.05 * i}>
+      <Link href={`/n/${w.slug}`} className="block h-full rounded-2xl">
+        <MagicCard {...GLOW} className="h-full rounded-2xl">
+          <Thumb w={w} />
+          <div className="p-5">
+            <Badge variant="outline">{w.tag}</Badge>
+            <h3 className="mt-2.5 font-semibold leading-snug">{w.title}</h3>
+            <div className="mt-4">
+              <StatRow stats={w.stats.slice(0, 2)} small />
+            </div>
+          </div>
+        </MagicCard>
+      </Link>
+    </BlurFade>
+  );
+}
+
 export default function Home() {
-  const [featured, ...rest] = works;
   return (
     <div className="mx-auto max-w-3xl px-5">
       <section className="relative pb-14 pt-16 sm:pt-24">
@@ -64,7 +98,7 @@ export default function Home() {
             <img src="/avatar.jpg" alt="D01Yのアイコン" className="size-12 rounded-full border" />
             <div className="leading-tight">
               <div className="font-semibold">D01Y</div>
-              <AnimatedShinyText className="mx-0 text-sm">VRChat・自宅サーバー・業務ツール</AnimatedShinyText>
+              <AnimatedShinyText className="mx-0 text-sm">VRChatで作る・動かし続ける・現場を楽にする</AnimatedShinyText>
             </div>
           </div>
         </BlurFade>
@@ -86,67 +120,27 @@ export default function Home() {
         </BlurFade>
       </section>
 
-      <section id="works" className="scroll-mt-10">
-        <BlurFade delay={0.24}>
-          <Link href={`/n/${featured.slug}`} className="block rounded-2xl">
-            <MagicCard {...GLOW} className="relative rounded-2xl">
-              <Thumb w={featured} tall />
-              <div className="p-6 sm:p-8">
-                <Badge variant="outline">{featured.tag}</Badge>
-                <h2 className="mt-3 text-xl font-semibold leading-snug tracking-tight sm:text-2xl">{featured.title}</h2>
-                {featured.pull && <p className="mt-3 leading-relaxed text-muted-foreground">{featured.pull}</p>}
-                <div className="mt-5">
-                  <StatRow stats={featured.stats} />
-                </div>
-                <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium">
-                  中を見る <ArrowRight className="size-4" />
-                </span>
+      <div id="works" className="scroll-mt-10 space-y-20">
+        {GROUPS.map((g, gi) => (
+          <section key={g.title}>
+            <BlurFade inView={gi > 0} delay={gi === 0 ? 0.24 : 0}>
+              <div className="mb-5 border-l-2 border-amber-500 pl-4">
+                <h2 className="text-2xl font-semibold tracking-tight">{g.title}</h2>
+                <p className="mt-1 text-muted-foreground">{g.lead}</p>
               </div>
-              <span className="print:hidden">
-                <BorderBeam size={120} duration={9} colorFrom="#fbbf24" colorTo="#f97316" />
-              </span>
-            </MagicCard>
-          </Link>
-        </BlurFade>
-
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {rest.map((w, i) => (
-            <BlurFade key={w.slug} inView delay={0.05 * i}>
-              <Link href={`/n/${w.slug}`} className="block h-full rounded-2xl">
-                <MagicCard {...GLOW} className="h-full rounded-2xl">
-                  <Thumb w={w} />
-                  <div className="p-5">
-                    <Badge variant="outline">{w.tag}</Badge>
-                    <h2 className="mt-2.5 font-semibold leading-snug">{w.title}</h2>
-                    <div className="mt-4">
-                      <StatRow stats={w.stats.slice(0, 2)} small />
-                    </div>
-                  </div>
-                </MagicCard>
-              </Link>
             </BlurFade>
-          ))}
-        </div>
-      </section>
+            {g.featured && <Featured w={g.featured} />}
+            <div className={cn('grid gap-4 sm:grid-cols-2', g.featured && 'mt-4')}>
+              {g.works.map((w, i) => (
+                <Card key={w.slug} w={w} i={i} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
 
-      <section id="services" className="mt-24 scroll-mt-10">
+      <section id="contact-area" className="mt-24">
         <BlurFade inView>
-          <h2 className="text-2xl font-semibold tracking-tight">頼めること</h2>
-          <div className="mt-6 grid gap-3">
-            {SERVICES.map((s) => (
-              <Link key={s.title} href={s.proof} className="block rounded-xl">
-                <MagicCard {...GLOW} className="rounded-xl">
-                  <div className="flex items-center justify-between gap-4 p-5">
-                    <div>
-                      <h3 className="font-semibold">{s.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
-                    </div>
-                    <ArrowRight className="size-4 shrink-0 text-muted-foreground" />
-                  </div>
-                </MagicCard>
-              </Link>
-            ))}
-          </div>
           <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
             プログラムはAI（Claude）に指示を出して書いています。何を作るか決めること、動かして測ること、テストで確かめること、合わなければ戻すと決めることは自分でやります。
           </p>
