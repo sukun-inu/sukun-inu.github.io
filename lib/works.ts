@@ -88,13 +88,13 @@ export const lattice: Work = {
     { value: '2026年11月', label: '公開' },
     { value: '2,500円', label: '価格（体験版あり）' },
     { value: '12種類', label: '重ねられる演出' },
-    { value: 'Unity・PCアプリ', label: '作り' }
+    { value: 'PC版', label: 'VRChatの対応' }
   ],
   blocks: [
+    { title: '動きを1フレームずつ詰める', body: 'いちばんこだわった所。2DのHUDのような表現は、3Dの空間に置くとそのままでは格好よく見えない。いろいろな作品を1フレームずつ見て、幾何学的なアニメーションのキーフレームを作り込んだ。' },
     { title: '投げて置く', body: 'コアを投げるか、弓のように引いて飛ばし、着いた所に部屋を出す。広さは1.2〜12mの間で変えられる。' },
-    { title: '音に合わせて動く', body: 'AudioLinkのあるワールドではそれを使い、無いワールドでは付属のPCアプリが音からテンポを取って合わせる。' },
-    { title: '手のひらで切り替える', body: 'メニューを開かずに、左手のひらに出るリングで演出を切り替えられる。' },
-    { title: 'イベントでも使える', body: '付属のPCアプリ「LATTICE Link」はMIDIコントローラーに対応していて、VJのように手元の機材で操作できる。' }
+    { title: '音に合わせて動く', body: 'AudioLinkのあるワールドではそれを使い、無いワールドでは付属のPCアプリ「LATTICE Link」が音からテンポを取って合わせる。MIDIコントローラーにも対応していて、VJのように手元の機材で操作できる。' },
+    { title: '手のひらで切り替える', body: 'メニューを開かずに、左手のひらに出るリングで演出を切り替えられる。' }
   ],
   gallery: [
     { src: '/lattice/palm.jpg', alt: '左手のひらに出る、切り替え用のリング', caption: '左手のひらを見ると、切り替えのリングが開く。' },
@@ -106,7 +106,8 @@ export const lattice: Work = {
       title: '動作環境と負荷',
       items: [
         'Unity 2022.3、VRChat SDK Avatars 3.x、Modular Avatar 1.18以降。Humanoidのアバター向け',
-        'PC版のみ（Quest・Androidでは表示されない）。付属アプリはWindows 10・11',
+        '演出は自作のシェーダーで描いている。Quest・Androidでは自作のシェーダーが使えないため、PC版のみ（Questでは表示されない）',
+        '付属アプリはWindows 10・11',
         '同期パラメータは約134bit、ポリゴンは約11,429増える',
         '無料の体験版「LATTICE Lite」も用意'
       ]
@@ -124,7 +125,7 @@ export const dc3: Work = {
   slug: 'dc3',
   tag: '映像（チーム）',
   title: '改変支援チーム「DC3」の、告知映像',
-  why: 'VRChatの改変（UnityやBlenderでの作業）を手伝うチーム「DC3」のメンバーとして、映像を担当しました。ディレクションは別のメンバーが決め、それをもとに演出や細かい表現を考えて、AviUtlで仕上げました（一部の揺れの動きは After Effects の wiggle を使用）。当時は「Kawasaki Ryo」の名義で参加していました。',
+  why: 'VRChatの改変（UnityやBlenderでの作業）を手伝うチーム「DC3」のメンバーとして、映像を担当しました。構成とディレクションは別のメンバーが担当し、それをもとに、エフェクトの作成と映像の編集をAviUtlで行いました（一部の揺れの動きは After Effects の wiggle を使用）。当時は「Kawasaki Ryo」の名義で参加していました。',
   img: '/dc3/frame.jpg',
   video: '/dc3/dc3.mp4',
   loop: '/dc3/loop.mp4',
@@ -137,7 +138,7 @@ export const dc3: Work = {
     { value: 'AviUtl・AE', label: '作り' }
   ],
   blocks: [
-    { title: '方向を受け取り、見せ方を詰める', body: 'ディレクションをもとに、光や字幕の出し方などの演出と、細かい所の調整を担当した。' },
+    { title: 'ディレクションを受けて、映像にする', body: '決まった構成をもとに、エフェクトを作り、映像を編集して仕上げた。' },
     { title: 'チームの始まりに使われた', body: 'サービス開始の告知に使われ、投稿は1.1万回表示された（2026年12月時点）。' }
   ],
   links: [{ label: 'X で見る', href: 'https://x.com/daiki01547/status/1871591953944764920' }]

@@ -39,12 +39,12 @@ const CAN = [
   {
     title: '映像・デザイン',
     href: '/n/design',
-    items: ['チームの告知映像の演出と仕上げ', 'ディレクションを受けて形にする', 'ロゴ・サムネイル・ポスターのデザイン']
+    items: ['チームの告知映像のエフェクトと編集', 'ディレクションを受けて形にする', 'ロゴ・サムネイル・ポスターのデザイン']
   }
 ];
 
 const TOOLS: { group: string; items: string[] }[] = [
-  { group: 'VRChat・3D', items: ['Unity', 'VRChat SDK', 'Blender（少し）', 'Cinema 4D（少し）'] },
+  { group: 'VRChat・3D', items: ['Unity', 'VRChat SDK', 'Modular Avatar', 'シェーダー', 'Blender（少し）', 'Cinema 4D（少し）'] },
   { group: 'デザイン・映像', items: ['Illustrator', 'Photoshop', 'After Effects', 'AviUtl'] },
   { group: 'サーバー', items: ['Linux', 'Proxmox', 'Docker', 'k3s', 'Ansible', 'Terraform', 'Netdata'] },
   { group: 'ネットワーク', items: ['Cloudflare Tunnel', 'Tailscale', 'TCPShield', 'nftables', 'UniFi'] },
@@ -82,8 +82,8 @@ export default function Page() {
       <section className="mt-12">
         <h2 className="text-xl font-semibold tracking-tight">できること</h2>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          {CAN.map((c) => (
-            <Link key={c.title} href={c.href} className="group rounded-xl border p-5 transition-colors hover:border-foreground/40">
+          {CAN.map((c, i) => (
+            <Link key={c.title} href={c.href} className={cn('group rounded-xl border p-5 transition-colors hover:border-foreground/40', i === CAN.length - 1 && CAN.length % 2 === 1 && 'sm:col-span-2')}>
               <div className="flex items-center justify-between">
                 <h3 className="font-semibold">{c.title}</h3>
                 <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />

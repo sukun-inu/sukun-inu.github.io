@@ -38,7 +38,7 @@ function Thumb({ w, tall = false }: { w: Work; tall?: boolean }) {
 
 
 const GROUPS: { title: string; lead: string; featured?: Work; works: Work[] }[] = [
-  { title: 'VRChatで作る', lead: 'ワールド・映像・ロゴまで、見える物を作ります。', featured: bar, works: [lattice, dc3, design] },
+  { title: 'VRChatで作る', lead: 'ワールド・ギミック・映像・ロゴまで、見える物を作ります。', featured: bar, works: [lattice, dc3, design] },
   { title: '動かし続ける', lead: '人が使う物を、止まらないように支えます。', works: [infra, minecraft] },
   { title: '現場を楽にする', lead: '困りごとを見つけて、仕組みで片付けます。', works: [rakuprints, nas] }
 ];
@@ -69,9 +69,9 @@ function Featured({ w }: { w: Work }) {
   );
 }
 
-function Card({ w, i }: { w: Work; i: number }) {
+function Card({ w, i, wide }: { w: Work; i: number; wide?: boolean }) {
   return (
-    <BlurFade inView delay={0.05 * i}>
+    <BlurFade inView delay={0.05 * i} className={wide ? 'sm:col-span-2' : undefined}>
       <Link href={`/n/${w.slug}`} className="block h-full rounded-2xl">
         <MagicCard {...GLOW} className="h-full rounded-2xl">
           <Thumb w={w} />
@@ -132,7 +132,7 @@ export default function Home() {
             {g.featured && <Featured w={g.featured} />}
             <div className={cn('grid gap-4 sm:grid-cols-2', g.featured && 'mt-4')}>
               {g.works.map((w, i) => (
-                <Card key={w.slug} w={w} i={i} />
+                <Card key={w.slug} w={w} i={i} wide={i === 0 && g.works.length % 2 === 1} />
               ))}
             </div>
           </section>

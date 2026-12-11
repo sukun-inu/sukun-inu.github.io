@@ -11,7 +11,7 @@ async function getNoteSlugs(dir: string) {
     withFileTypes: true
   });
   return entries
-    .filter((entry) => entry.isFile() && entry.name === 'page.mdx')
+    .filter((entry) => entry.isFile() && (entry.name === 'page.mdx' || entry.name === 'page.tsx'))
     .map((entry) => {
       const relativePath = path.relative(
         dir,
@@ -31,7 +31,7 @@ export default async function sitemap() {
     lastModified: new Date().toISOString()
   }));
 
-  const routes = ['/'].map((route) => ({
+  const routes = ['/', '/about/'].map((route) => ({
     url: `${SITE_URL}${route}`,
     lastModified: new Date().toISOString()
   }));

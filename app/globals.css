@@ -204,3 +204,6 @@ p, li { line-break: strict; }
   a { text-decoration: none; }
   details > summary svg { display: none; }
 }
+
+/* 見出しは、日本語の文節で折り返し、行の長さをそろえる */
+h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
