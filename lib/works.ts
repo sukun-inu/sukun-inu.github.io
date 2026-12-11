@@ -98,6 +98,30 @@ export const dc3: Work = {
   links: [{ label: 'X で見る', href: 'https://x.com/daiki01547/status/1871591953944764920' }]
 };
 
+export const design: Work = {
+  slug: 'design',
+  tag: 'デザイン・3DCG',
+  title: 'ロゴ・配信の画面・3DCG',
+  why: 'VRChatのグループや配信のために作ったロゴや画面と、個人で作った作品です。Illustrator・Photoshop・After Effects・Blenderを使っています。',
+  img: '/design/metal-dog.jpg',
+  alt: 'metal dog。Blenderで作った、ローポリの金属の犬。背景は森でぼけている',
+  stats: [
+    { value: 'Illustrator・Photoshop', label: '2D' },
+    { value: 'Blender', label: '3D' }
+  ],
+  gallery: [
+    { src: '/design/hud.jpg', alt: '赤い起動画面風のグラフィック', caption: 'D01Yの起動画面をイメージしたグラフィック。', wide: true },
+    { src: '/design/graffiti.jpg', alt: '銀色のグラフィティ風の文字ロゴ', caption: 'グラフィティ風の文字ロゴ。' },
+    { src: '/design/loop-slide.jpg', alt: 'チェッカーフラッグのロゴと、ドリフトする2台の車の線画', caption: 'チーム「SC LOOP SLIDE」のロゴと、車の線画。' },
+    { src: '/design/music-club.jpg', alt: '「演奏と作曲わからんけど…やりたいな部!!」のロゴと音符', caption: 'VRChatの音楽グループ「演奏と作曲わからんけど…やりたいな部!!」のロゴ。', wide: true },
+    { src: '/design/break.jpg', alt: '「ご飯休憩中…」の画面', caption: '配信の休憩中に出す画面。', wide: true },
+    { src: '/design/coco.jpg', alt: '「CoCo Roleplay GANG」のロゴ', caption: 'ロールプレイのグループ「CoCo Roleplay GANG」のロゴ。' },
+    { src: '/design/hokage-kyukyutai.jpg', alt: '「ほかげきゅう急隊」のロゴ', caption: 'グループ「ほかげきゅう急隊」のロゴ。' },
+    { src: '/design/hokage-sticker.jpg', alt: 'HOKAGEのステッカー。白衣のキャラクターと文字', caption: 'HOKAGEのステッカー。キャラクターの絵は別の方が描いた物で、文字入れとステッカーのデザインを担当。' }
+  ],
+  blocks: []
+};
+
 export const infra: Work = {
   slug: 'infra',
   tag: 'サーバー基盤',
@@ -312,4 +336,4 @@ export const nas: Work = {
 };
 
 /** トップに並べる順 */
-export const works = [bar, dc3, infra, minecraft, rakuprints, nas];
+export const works = [bar, dc3, design, infra, minecraft, rakuprints, nas];
